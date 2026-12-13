@@ -1,11 +1,37 @@
 (() => {
   const STORAGE_KEY = "nihongo_studio_progress_v1";
   const RAD_STORAGE_KEY = "nihongo_studio_radicals_progress_v1";
+  const VOCAB_STORAGE_KEY = "nihongo_studio_vocab_progress_v1";
+  const GRAMMAR_STORAGE_KEY = "nihongo_studio_grammar_progress_v1";
   const EX_STORAGE_KEY = "nihongo_studio_exercise_scores_v1";
   const weeks = (window.KANJI_WEEKS || []).slice().sort((a, b) => a.week - b.week);
   const exercises = window.KANJI_EXERCISES || {};
   const radicals = (window.KANJI_RADICALS || []).slice().sort((a, b) => a.num - b.num);
+  const vocabUnits = (window.VOCAB_UNITS || []).slice().sort((a, b) => a.unit - b.unit);
+  const grammarUnits = (window.GRAMMAR_UNITS || []).slice().sort((a, b) => a.unit - b.unit);
   const renderRadicalSvg = window.RADICAL_ART || (() => "");
+  const VOCAB_CHUNK_SIZE = 30;
+  const LEVEL_DATA = {
+    N3: { kanjiWeeks: weeks, kanjiExercises: exercises, vocabUnits, grammarUnits },
+    N4: {
+      kanjiWeeks: window.KANJI_WEEKS_N4 || [],
+      kanjiExercises: window.KANJI_EXERCISES_N4 || {},
+      vocabUnits: window.VOCAB_UNITS_N4 || [],
+      grammarUnits: window.GRAMMAR_UNITS_N4 || []
+    },
+    N5: {
+      kanjiWeeks: window.KANJI_WEEKS_N5 || [],
+      kanjiExercises: window.KANJI_EXERCISES_N5 || {},
+      vocabUnits: window.VOCAB_UNITS_N5 || [],
+      grammarUnits: window.GRAMMAR_UNITS_N5 || []
+    }
+  };
+  const MODULE_LABELS = {
+    kanji: "Chữ Hán",
+    radicals: "214 Bộ thủ",
+    vocab: "Từ vựng",
+    grammar: "Ngữ pháp"
+  };
 
   const STROKE_GROUPS = [
     { key: "all", label: "Tất cả", match: () => true },
@@ -19,6 +45,7 @@
   ];
 
   const state = {
+    level: "N3",
     module: "kanji",
     weekNum: weeks[0]?.week || 1,
     dayNum: weeks[0]?.days[0]?.day || 1,
@@ -46,11 +73,42 @@
       isFlipped: false,
       showBreakdown: false,
       progress: loadJson(RAD_STORAGE_KEY)
+    },
+
+    vocab: {
+      unitNum: vocabUnits[0]?.unit || 1,
+      chunkIdx: "all",
+      filter: "all",
+      view: "flashcard",
+      deck: [],
+      currentIndex: 0,
+      isFlipped: false,
+      showBreakdown: false,
+      progress: loadJson(VOCAB_STORAGE_KEY)
+    },
+
+    grammar: {
+      unitNum: grammarUnits[0]?.unit || 1,
+      filter: "all",
+      view: "flashcard",
+      deck: [],
+      currentIndex: 0,
+      isFlipped: false,
+      showBreakdown: false,
+      progress: loadJson(GRAMMAR_STORAGE_KEY)
     }
   };
 
   // DOM References
   const el = {
+    levelBtns: document.querySelectorAll("[data-level]"),
+    brandLevelBadge: document.getElementById("brand-level-badge"),
+    levelComingSoon: document.getElementById("level-coming-soon"),
+    levelSoonBadge: document.getElementById("level-soon-badge"),
+    levelSoonTitle: document.getElementById("level-soon-title"),
+    levelSoonDesc: document.getElementById("level-soon-desc"),
+    switchToN3Btn: document.getElementById("switch-to-n3-btn"),
+    switchToRadicalsBtn: document.getElementById("switch-to-radicals-btn"),
     moduleTabs: document.querySelectorAll(".module-tab"),
     modulePanels: {
       kanji: document.getElementById("module-kanji"),
@@ -60,8 +118,12 @@
     },
     totalKanjiBadge: document.getElementById("total-kanji-badge"),
     totalRadicalsBadge: document.getElementById("total-radicals-badge"),
+    totalVocabBadge: document.getElementById("total-vocab-badge"),
+    totalGrammarBadge: document.getElementById("total-grammar-badge"),
     mobileKanjiBadge: document.getElementById("mobile-kanji-badge"),
     mobileRadicalsBadge: document.getElementById("mobile-radicals-badge"),
+    mobileVocabBadge: document.getElementById("mobile-vocab-badge"),
+    mobileGrammarBadge: document.getElementById("mobile-grammar-badge"),
     mobileMenuBtn: document.getElementById("mobile-menu-btn"),
     mobileNavDrawer: document.getElementById("mobile-nav-drawer"),
     globalProgressText: document.getElementById("global-progress-text"),
@@ -180,8 +242,111 @@
     searchInput: document.getElementById("search-input"),
     searchResults: document.getElementById("search-results"),
 
-    vocabWeeksPreview: document.getElementById("vocab-weeks-preview"),
-    grammarWeeksPreview: document.getElementById("grammar-weeks-preview")
+    // Vocabulary DOM
+    vocabUnitPills: document.getElementById("vocab-unit-pills"),
+    vocabUnitSubtitle: document.getElementById("vocab-unit-subtitle"),
+    vocabChunkPills: document.getElementById("vocab-chunk-pills"),
+    vocabFilterBtns: document.querySelectorAll("[data-vocab-filter]"),
+    vocabFilterAllCount: document.getElementById("vocab-filter-all-count"),
+    vocabFilterForgotCount: document.getElementById("vocab-filter-forgot-count"),
+    vocabViewBtns: document.querySelectorAll("[data-vocab-view]"),
+    vocabShuffleBtn: document.getElementById("vocab-shuffle-btn"),
+    vocabEmptyState: document.getElementById("vocab-empty-state"),
+    vocabResetFilterBtn: document.getElementById("vocab-reset-filter-btn"),
+    vocabFlashcardView: document.getElementById("vocab-flashcard-view"),
+    vocabListView: document.getElementById("vocab-list-view"),
+    vocabGrid: document.getElementById("vocab-grid"),
+
+    vocabDeckContextLabel: document.getElementById("vocab-deck-context-label"),
+    vocabDeckCounter: document.getElementById("vocab-deck-counter"),
+    vocabDeckProgressFill: document.getElementById("vocab-deck-progress-fill"),
+
+    vocabCardPerspective: document.getElementById("vocab-card-perspective"),
+    vocabFlashcard: document.getElementById("vocab-flashcard"),
+    vocabFrontLocation: document.getElementById("vocab-front-location"),
+    vocabFrontStatus: document.getElementById("vocab-front-status"),
+    vocabFrontWord: document.getElementById("vocab-front-word"),
+    vocabFrontType: document.getElementById("vocab-front-type"),
+    vocabBackWordSmall: document.getElementById("vocab-back-word-small"),
+    vocabBackLocation: document.getElementById("vocab-back-location"),
+    vocabFlipBackBtn: document.getElementById("vocab-flip-back-btn"),
+    vocabBackReading: document.getElementById("vocab-back-reading"),
+    vocabBackHanviet: document.getElementById("vocab-back-hanviet"),
+    vocabBackType: document.getElementById("vocab-back-type"),
+    vocabBackMeaning: document.getElementById("vocab-back-meaning"),
+    vocabBackExample: document.getElementById("vocab-back-example"),
+    vocabBackExampleVi: document.getElementById("vocab-back-example-vi"),
+    vocabBackNotesWrap: document.getElementById("vocab-back-notes-wrap"),
+    vocabBackNotes: document.getElementById("vocab-back-notes"),
+
+    vocabBreakdownCard: document.getElementById("vocab-breakdown-card"),
+    vocabBdWord: document.getElementById("vocab-bd-word"),
+    vocabBdReading: document.getElementById("vocab-bd-reading"),
+    vocabBdHanviet: document.getElementById("vocab-bd-hanviet"),
+    vocabBdMeaning: document.getElementById("vocab-bd-meaning"),
+    vocabBdExample: document.getElementById("vocab-bd-example"),
+    vocabBdExampleVi: document.getElementById("vocab-bd-example-vi"),
+    vocabBdNotes: document.getElementById("vocab-bd-notes"),
+    vocabBdBackBtn: document.getElementById("vocab-bd-back-btn"),
+    vocabBdKeepForgotBtn: document.getElementById("vocab-bd-keep-forgot-btn"),
+    vocabBdMarkKnownBtn: document.getElementById("vocab-bd-mark-known-btn"),
+
+    vocabCardControls: document.getElementById("vocab-card-controls"),
+    vocabForgotBtn: document.getElementById("vocab-forgot-btn"),
+    vocabKnownBtn: document.getElementById("vocab-known-btn"),
+    vocabPrevBtn: document.getElementById("vocab-prev-btn"),
+    vocabFlipBtn: document.getElementById("vocab-flip-btn"),
+    vocabNextBtn: document.getElementById("vocab-next-btn"),
+
+    // Grammar DOM
+    grammarUnitPills: document.getElementById("grammar-unit-pills"),
+    grammarUnitSubtitle: document.getElementById("grammar-unit-subtitle"),
+    grammarFilterBtns: document.querySelectorAll("[data-grammar-filter]"),
+    grammarFilterAllCount: document.getElementById("grammar-filter-all-count"),
+    grammarFilterForgotCount: document.getElementById("grammar-filter-forgot-count"),
+    grammarViewBtns: document.querySelectorAll("[data-grammar-view]"),
+    grammarShuffleBtn: document.getElementById("grammar-shuffle-btn"),
+    grammarEmptyState: document.getElementById("grammar-empty-state"),
+    grammarResetFilterBtn: document.getElementById("grammar-reset-filter-btn"),
+    grammarFlashcardView: document.getElementById("grammar-flashcard-view"),
+    grammarListView: document.getElementById("grammar-list-view"),
+    grammarGrid: document.getElementById("grammar-grid"),
+
+    grammarDeckContextLabel: document.getElementById("grammar-deck-context-label"),
+    grammarDeckCounter: document.getElementById("grammar-deck-counter"),
+    grammarDeckProgressFill: document.getElementById("grammar-deck-progress-fill"),
+
+    grammarCardPerspective: document.getElementById("grammar-card-perspective"),
+    grammarFlashcard: document.getElementById("grammar-flashcard"),
+    grammarFrontLocation: document.getElementById("grammar-front-location"),
+    grammarFrontStatus: document.getElementById("grammar-front-status"),
+    grammarFrontPattern: document.getElementById("grammar-front-pattern"),
+    grammarFrontMeaningJp: document.getElementById("grammar-front-meaning-jp"),
+    grammarBackPatternSmall: document.getElementById("grammar-back-pattern-small"),
+    grammarBackLocation: document.getElementById("grammar-back-location"),
+    grammarFlipBackBtn: document.getElementById("grammar-flip-back-btn"),
+    grammarBackFormation: document.getElementById("grammar-back-formation"),
+    grammarBackMeaning: document.getElementById("grammar-back-meaning"),
+    grammarBackExamples: document.getElementById("grammar-back-examples"),
+
+    grammarBreakdownCard: document.getElementById("grammar-breakdown-card"),
+    grammarBdPattern: document.getElementById("grammar-bd-pattern"),
+    grammarBdFormation: document.getElementById("grammar-bd-formation"),
+    grammarBdMeaning: document.getElementById("grammar-bd-meaning"),
+    grammarBdFormationDetail: document.getElementById("grammar-bd-formation-detail"),
+    grammarBdMeaningJp: document.getElementById("grammar-bd-meaning-jp"),
+    grammarBdExamples: document.getElementById("grammar-bd-examples"),
+    grammarBdNotes: document.getElementById("grammar-bd-notes"),
+    grammarBdBackBtn: document.getElementById("grammar-bd-back-btn"),
+    grammarBdKeepForgotBtn: document.getElementById("grammar-bd-keep-forgot-btn"),
+    grammarBdMarkKnownBtn: document.getElementById("grammar-bd-mark-known-btn"),
+
+    grammarCardControls: document.getElementById("grammar-card-controls"),
+    grammarForgotBtn: document.getElementById("grammar-forgot-btn"),
+    grammarKnownBtn: document.getElementById("grammar-known-btn"),
+    grammarPrevBtn: document.getElementById("grammar-prev-btn"),
+    grammarFlipBtn: document.getElementById("grammar-flip-btn"),
+    grammarNextBtn: document.getElementById("grammar-next-btn")
   };
 
   function loadJson(key) {
@@ -251,17 +416,77 @@
     state.showBreakdown = false;
   }
 
+  function hasLevelModuleData(level, moduleName) {
+    if (moduleName === "radicals") return true;
+    const bundle = LEVEL_DATA[level];
+    if (!bundle) return false;
+    if (moduleName === "kanji") return bundle.kanjiWeeks.length > 0;
+    if (moduleName === "vocab") return bundle.vocabUnits.length > 0;
+    if (moduleName === "grammar") return bundle.grammarUnits.length > 0;
+    return false;
+  }
+
+  function setTabBadge(node, count) {
+    if (!node) return;
+    if (count > 0) {
+      node.className = "tab-count";
+      node.textContent = count;
+    } else {
+      node.className = "tab-soon";
+      node.textContent = "Sắp tới";
+    }
+  }
+
+  function syncLevelPanelVisibility() {
+    const hasData = hasLevelModuleData(state.level, state.module);
+    if (el.levelComingSoon) {
+      el.levelComingSoon.classList.toggle("is-hidden", hasData);
+    }
+    Object.entries(el.modulePanels).forEach(([key, panel]) => {
+      if (!panel) return;
+      panel.classList.toggle("is-active", key === state.module && hasData);
+    });
+    if (!hasData && el.levelSoonBadge && el.levelSoonTitle && el.levelSoonDesc) {
+      const modName = MODULE_LABELS[state.module] || "Bài học";
+      el.levelSoonBadge.textContent = `JLPT ${state.level}`;
+      el.levelSoonTitle.textContent = `${modName} · Trình độ ${state.level}`;
+      el.levelSoonDesc.textContent = `Dữ liệu ${modName} trình độ ${state.level} đang chờ bạn gửi tài liệu. Hệ thống sẽ tự động kích hoạt chế độ lật thẻ, tìm kiếm và lưu tiến độ riêng cho ${state.level} ngay khi có dữ liệu.`;
+    }
+  }
+
   function renderGlobalProgress() {
-    const allKanji = getAllItems();
-    el.totalKanjiBadge.textContent = allKanji.length;
-    el.totalRadicalsBadge.textContent = radicals.length;
-    if (el.mobileKanjiBadge) el.mobileKanjiBadge.textContent = allKanji.length;
-    if (el.mobileRadicalsBadge) el.mobileRadicalsBadge.textContent = radicals.length;
+    const bundle = LEVEL_DATA[state.level] || LEVEL_DATA.N3;
+    const kanjiCount = bundle.kanjiWeeks.reduce(
+      (sum, w) => sum + w.days.reduce((ds, d) => ds + d.kanji.length, 0),
+      0
+    );
+    const vocabCount = bundle.vocabUnits.reduce((sum, u) => sum + u.items.length, 0);
+    const grammarCount = bundle.grammarUnits.reduce((sum, u) => sum + u.items.length, 0);
+
+    setTabBadge(el.totalKanjiBadge, kanjiCount);
+    setTabBadge(el.mobileKanjiBadge, kanjiCount);
+    setTabBadge(el.totalRadicalsBadge, radicals.length);
+    setTabBadge(el.mobileRadicalsBadge, radicals.length);
+    setTabBadge(el.totalVocabBadge, vocabCount);
+    setTabBadge(el.mobileVocabBadge, vocabCount);
+    setTabBadge(el.totalGrammarBadge, grammarCount);
+    setTabBadge(el.mobileGrammarBadge, grammarCount);
 
     if (state.module === "radicals") {
       const knownRads = radicals.filter((r) => state.rad.progress[r.num] === "known").length;
       el.globalProgressText.textContent = `${knownRads} / ${radicals.length}`;
+    } else if (!hasLevelModuleData(state.level, state.module)) {
+      el.globalProgressText.textContent = `${state.level} · Sắp tới`;
+    } else if (state.module === "vocab") {
+      const allVocab = getAllVocabItems();
+      const knownVocab = allVocab.filter((v) => state.vocab.progress[v.id] === "known").length;
+      el.globalProgressText.textContent = `${knownVocab} / ${allVocab.length}`;
+    } else if (state.module === "grammar") {
+      const allGrammar = getAllGrammarItems();
+      const knownGrammar = allGrammar.filter((g) => state.grammar.progress[g.id] === "known").length;
+      el.globalProgressText.textContent = `${knownGrammar} / ${allGrammar.length}`;
     } else {
+      const allKanji = getAllItems();
       const knownKanji = allKanji.filter((k) => state.progress[k.id] === "known").length;
       el.globalProgressText.textContent = `${knownKanji} / ${allKanji.length}`;
     }
@@ -994,6 +1219,605 @@
   }
 
   // ==========================================
+  // VOCABULARY MODULE (880 TỪ VỰNG N3)
+  // ==========================================
+  function getAllVocabItems() {
+    const list = [];
+    vocabUnits.forEach((u) => {
+      u.items.forEach((item) => {
+        list.push({ ...item, unit: u.unit, unitTitle: u.title, unitJpTitle: u.jpTitle });
+      });
+    });
+    return list;
+  }
+
+  function getVocabUnitObj(unitNum) {
+    return vocabUnits.find((u) => u.unit === unitNum) || vocabUnits[0];
+  }
+
+  function getVocabChunks(unitObj) {
+    if (!unitObj) return [];
+    const chunks = [];
+    for (let i = 0; i < unitObj.items.length; i += VOCAB_CHUNK_SIZE) {
+      const slice = unitObj.items.slice(i, i + VOCAB_CHUNK_SIZE);
+      const firstNum = slice[0].num;
+      const lastNum = slice[slice.length - 1].num;
+      chunks.push({
+        idx: chunks.length,
+        label: `#${firstNum}–#${lastNum}`,
+        items: slice
+      });
+    }
+    return chunks;
+  }
+
+  function getScopedVocabItems() {
+    const u = getVocabUnitObj(state.vocab.unitNum);
+    if (!u) return [];
+    const chunks = getVocabChunks(u);
+    if (state.vocab.chunkIdx === "all") {
+      return u.items.map((item) => ({ ...item, unit: u.unit, unitTitle: u.title, unitJpTitle: u.jpTitle }));
+    }
+    const ch = chunks[state.vocab.chunkIdx] || chunks[0];
+    return (ch ? ch.items : []).map((item) => ({
+      ...item,
+      unit: u.unit,
+      unitTitle: u.title,
+      unitJpTitle: u.jpTitle
+    }));
+  }
+
+  function updateVocabFilterCounts() {
+    const scoped = getScopedVocabItems();
+    const forgotItems = scoped.filter((v) => state.vocab.progress[v.id] === "forgot");
+    if (el.vocabFilterAllCount) el.vocabFilterAllCount.textContent = scoped.length;
+    if (el.vocabFilterForgotCount) el.vocabFilterForgotCount.textContent = forgotItems.length;
+    return { scoped, forgotItems };
+  }
+
+  function rebuildVocabDeck(preserveCurrentId = false) {
+    const currentId = preserveCurrentId ? state.vocab.deck[state.vocab.currentIndex]?.id : null;
+    const { scoped, forgotItems } = updateVocabFilterCounts();
+    state.vocab.deck = state.vocab.filter === "forgot" ? forgotItems : scoped;
+    if (currentId) {
+      const idx = state.vocab.deck.findIndex((v) => v.id === currentId);
+      state.vocab.currentIndex = idx >= 0 ? idx : 0;
+    } else {
+      state.vocab.currentIndex = 0;
+    }
+    state.vocab.isFlipped = false;
+    state.vocab.showBreakdown = false;
+  }
+
+  function renderVocabUnitsAndChunks() {
+    if (!el.vocabUnitPills || !el.vocabChunkPills) return;
+    el.vocabUnitPills.innerHTML = "";
+    vocabUnits.forEach((u) => {
+      const known = u.items.filter((v) => state.vocab.progress[v.id] === "known").length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `pill-btn ${u.unit === state.vocab.unitNum ? "is-active" : ""}`;
+      btn.innerHTML = `<span>${escapeHtml(u.title)} · ${escapeHtml(u.jpTitle)}</span><span class="pill-sub">${known}/${u.items.length}</span>`;
+      btn.addEventListener("click", () => {
+        state.vocab.unitNum = u.unit;
+        state.vocab.chunkIdx = "all";
+        rebuildVocabDeck();
+        renderVocabAll();
+      });
+      el.vocabUnitPills.appendChild(btn);
+    });
+
+    const currentUnit = getVocabUnitObj(state.vocab.unitNum);
+    if (el.vocabUnitSubtitle) {
+      el.vocabUnitSubtitle.textContent = currentUnit ? currentUnit.subtitle : "Chọn nhóm từ";
+    }
+    el.vocabChunkPills.innerHTML = "";
+    if (!currentUnit) return;
+
+    const unitKnown = currentUnit.items.filter((v) => state.vocab.progress[v.id] === "known").length;
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = `pill-btn ${state.vocab.chunkIdx === "all" ? "is-active" : ""}`;
+    allBtn.innerHTML = `<span>Cả bài</span><span class="pill-sub">${unitKnown}/${currentUnit.items.length}</span>`;
+    allBtn.addEventListener("click", () => {
+      state.vocab.chunkIdx = "all";
+      rebuildVocabDeck();
+      renderVocabAll();
+    });
+    el.vocabChunkPills.appendChild(allBtn);
+
+    getVocabChunks(currentUnit).forEach((ch) => {
+      const known = ch.items.filter((v) => state.vocab.progress[v.id] === "known").length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `pill-btn ${state.vocab.chunkIdx === ch.idx ? "is-active" : ""}`;
+      btn.innerHTML = `<span>${escapeHtml(ch.label)}</span><span class="pill-sub">${known}/${ch.items.length}</span>`;
+      btn.addEventListener("click", () => {
+        state.vocab.chunkIdx = ch.idx;
+        rebuildVocabDeck();
+        renderVocabAll();
+      });
+      el.vocabChunkPills.appendChild(btn);
+    });
+  }
+
+  function renderVocabStage() {
+    if (!el.vocabFlashcardView) return;
+    const hasCards = state.vocab.deck.length > 0;
+    el.vocabEmptyState.classList.toggle("is-hidden", hasCards);
+
+    if (!hasCards) {
+      el.vocabFlashcardView.classList.add("is-hidden");
+      el.vocabListView.classList.add("is-hidden");
+      return;
+    }
+
+    el.vocabFlashcardView.classList.toggle("is-hidden", state.vocab.view !== "flashcard");
+    el.vocabListView.classList.toggle("is-hidden", state.vocab.view !== "list");
+
+    if (state.vocab.view === "list") {
+      renderVocabListView();
+      return;
+    }
+
+    const item = state.vocab.deck[state.vocab.currentIndex];
+    const total = state.vocab.deck.length;
+    const loc = `#${item.num} · ${item.unitTitle}`;
+
+    el.vocabDeckContextLabel.textContent = `${item.unitTitle} · ${item.unitJpTitle}`;
+    el.vocabDeckCounter.textContent = `${state.vocab.currentIndex + 1} / ${total}`;
+    el.vocabDeckProgressFill.style.width = `${((state.vocab.currentIndex + 1) / total) * 100}%`;
+
+    el.vocabCardPerspective.classList.toggle("is-hidden", state.vocab.showBreakdown);
+    el.vocabCardControls.classList.toggle("is-hidden", state.vocab.showBreakdown);
+    el.vocabBreakdownCard.classList.toggle("is-hidden", !state.vocab.showBreakdown);
+
+    el.vocabFrontLocation.textContent = loc;
+    el.vocabFrontWord.textContent = item.word;
+    el.vocabFrontType.textContent = item.type || "Từ vựng N3";
+    applyStatusBadge(el.vocabFrontStatus, state.vocab.progress[item.id]);
+
+    el.vocabBackWordSmall.textContent = item.word;
+    el.vocabBackLocation.textContent = loc;
+    el.vocabBackReading.textContent = item.reading;
+    if (item.hanViet) {
+      el.vocabBackHanviet.textContent = item.hanViet;
+      el.vocabBackHanviet.classList.remove("is-hidden");
+    } else {
+      el.vocabBackHanviet.classList.add("is-hidden");
+    }
+    el.vocabBackType.textContent = item.type || "Từ vựng";
+    el.vocabBackMeaning.textContent = item.meaning;
+    el.vocabBackExample.textContent = item.example || "—";
+    el.vocabBackExampleVi.textContent = item.exampleVi || "";
+
+    if (item.notes) {
+      el.vocabBackNotes.textContent = item.notes;
+      el.vocabBackNotesWrap.classList.remove("is-hidden");
+    } else {
+      el.vocabBackNotesWrap.classList.add("is-hidden");
+    }
+
+    el.vocabFlashcard.classList.toggle("is-flipped", state.vocab.isFlipped);
+
+    if (state.vocab.showBreakdown) {
+      el.vocabBdWord.textContent = item.word;
+      el.vocabBdReading.textContent = item.reading;
+      if (item.hanViet) {
+        el.vocabBdHanviet.textContent = item.hanViet;
+        el.vocabBdHanviet.classList.remove("is-hidden");
+      } else {
+        el.vocabBdHanviet.classList.add("is-hidden");
+      }
+      el.vocabBdMeaning.textContent = item.meaning;
+      el.vocabBdExample.textContent = item.example || "—";
+      el.vocabBdExampleVi.textContent = item.exampleVi || "";
+      el.vocabBdNotes.textContent =
+        item.notes || "Hãy đọc to câu ví dụ 3 lần và đặt 1 câu tương tự để nhớ sâu hơn.";
+    }
+
+    el.vocabPrevBtn.disabled = total <= 1;
+    el.vocabNextBtn.disabled = total <= 1;
+  }
+
+  function renderVocabListView() {
+    el.vocabGrid.innerHTML = "";
+    state.vocab.deck.forEach((item, index) => {
+      const status = state.vocab.progress[item.id];
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = `kanji-tile ${status === "known" ? "is-known" : ""} ${
+        status === "forgot" ? "is-forgot" : ""
+      }`;
+      tile.innerHTML = `
+        <div class="tile-top">
+          <span class="vocab-tile-char">${escapeHtml(item.word)}</span>
+          <span class="tile-status-dot"></span>
+        </div>
+        <div class="tile-hv">#${item.num} · ${escapeHtml(item.reading)}${
+          item.hanViet ? ` · ${escapeHtml(item.hanViet)}` : ""
+        }</div>
+        <div class="tile-meaning">${escapeHtml(item.meaning)}</div>
+      `;
+      tile.addEventListener("click", () => {
+        state.vocab.view = "flashcard";
+        state.vocab.currentIndex = index;
+        state.vocab.isFlipped = false;
+        state.vocab.showBreakdown = false;
+        updateVocabViewToggleUI();
+        renderVocabStage();
+      });
+      el.vocabGrid.appendChild(tile);
+    });
+  }
+
+  function updateVocabFilterUI() {
+    el.vocabFilterBtns.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.vocabFilter === state.vocab.filter);
+    });
+  }
+
+  function updateVocabViewToggleUI() {
+    el.vocabViewBtns.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.vocabView === state.vocab.view);
+    });
+  }
+
+  function renderVocabAll() {
+    renderGlobalProgress();
+    renderVocabUnitsAndChunks();
+    updateVocabFilterCounts();
+    updateVocabFilterUI();
+    updateVocabViewToggleUI();
+    renderVocabStage();
+  }
+
+  function flipVocabCard() {
+    if (state.vocab.showBreakdown || state.vocab.deck.length === 0) return;
+    state.vocab.isFlipped = !state.vocab.isFlipped;
+    el.vocabFlashcard.classList.toggle("is-flipped", state.vocab.isFlipped);
+  }
+
+  function goVocabStep(delta) {
+    if (state.vocab.deck.length <= 1) return;
+    state.vocab.currentIndex =
+      (state.vocab.currentIndex + delta + state.vocab.deck.length) % state.vocab.deck.length;
+    state.vocab.isFlipped = false;
+    state.vocab.showBreakdown = false;
+    renderVocabStage();
+  }
+
+  function markVocabForgotAndInspect() {
+    const item = state.vocab.deck[state.vocab.currentIndex];
+    if (!item) return;
+    state.vocab.progress[item.id] = "forgot";
+    saveJson(VOCAB_STORAGE_KEY, state.vocab.progress);
+    state.vocab.showBreakdown = true;
+    renderGlobalProgress();
+    renderVocabUnitsAndChunks();
+    updateVocabFilterCounts();
+    renderVocabStage();
+  }
+
+  function markVocabKnownAndAdvance() {
+    const item = state.vocab.deck[state.vocab.currentIndex];
+    if (!item) return;
+    state.vocab.progress[item.id] = "known";
+    saveJson(VOCAB_STORAGE_KEY, state.vocab.progress);
+    state.vocab.showBreakdown = false;
+    state.vocab.isFlipped = false;
+    if (state.vocab.filter === "forgot") {
+      rebuildVocabDeck(false);
+    } else if (state.vocab.deck.length > 1) {
+      state.vocab.currentIndex = (state.vocab.currentIndex + 1) % state.vocab.deck.length;
+    }
+    renderVocabAll();
+  }
+
+  function keepVocabForgotAndAdvance() {
+    state.vocab.showBreakdown = false;
+    state.vocab.isFlipped = false;
+    if (state.vocab.deck.length > 1) {
+      state.vocab.currentIndex = (state.vocab.currentIndex + 1) % state.vocab.deck.length;
+    }
+    renderVocabStage();
+  }
+
+  function shuffleVocabDeck() {
+    if (state.vocab.deck.length <= 1) return;
+    for (let i = state.vocab.deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [state.vocab.deck[i], state.vocab.deck[j]] = [state.vocab.deck[j], state.vocab.deck[i]];
+    }
+    state.vocab.currentIndex = 0;
+    state.vocab.isFlipped = false;
+    state.vocab.showBreakdown = false;
+    renderVocabStage();
+  }
+
+  // ==========================================
+  // GRAMMAR MODULE (110 MẪU NGỮ PHÁP N3)
+  // ==========================================
+  function getAllGrammarItems() {
+    const list = [];
+    grammarUnits.forEach((u) => {
+      u.items.forEach((item) => {
+        list.push({ ...item, unit: u.unit, unitTitle: u.title, unitSubtitle: u.subtitle });
+      });
+    });
+    return list;
+  }
+
+  function getGrammarUnitObj(unitNum) {
+    return grammarUnits.find((u) => u.unit === unitNum) || grammarUnits[0];
+  }
+
+  function getScopedGrammarItems() {
+    if (state.grammar.unitNum === "all") return getAllGrammarItems();
+    const u = getGrammarUnitObj(state.grammar.unitNum);
+    if (!u) return [];
+    return u.items.map((item) => ({
+      ...item,
+      unit: u.unit,
+      unitTitle: u.title,
+      unitSubtitle: u.subtitle
+    }));
+  }
+
+  function updateGrammarFilterCounts() {
+    const scoped = getScopedGrammarItems();
+    const forgotItems = scoped.filter((g) => state.grammar.progress[g.id] === "forgot");
+    if (el.grammarFilterAllCount) el.grammarFilterAllCount.textContent = scoped.length;
+    if (el.grammarFilterForgotCount) el.grammarFilterForgotCount.textContent = forgotItems.length;
+    return { scoped, forgotItems };
+  }
+
+  function rebuildGrammarDeck(preserveCurrentId = false) {
+    const currentId = preserveCurrentId ? state.grammar.deck[state.grammar.currentIndex]?.id : null;
+    const { scoped, forgotItems } = updateGrammarFilterCounts();
+    state.grammar.deck = state.grammar.filter === "forgot" ? forgotItems : scoped;
+    if (currentId) {
+      const idx = state.grammar.deck.findIndex((g) => g.id === currentId);
+      state.grammar.currentIndex = idx >= 0 ? idx : 0;
+    } else {
+      state.grammar.currentIndex = 0;
+    }
+    state.grammar.isFlipped = false;
+    state.grammar.showBreakdown = false;
+  }
+
+  function renderGrammarUnitPills() {
+    if (!el.grammarUnitPills) return;
+    el.grammarUnitPills.innerHTML = "";
+
+    const allGrammar = getAllGrammarItems();
+    const allKnown = allGrammar.filter((g) => state.grammar.progress[g.id] === "known").length;
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = `pill-btn ${state.grammar.unitNum === "all" ? "is-active" : ""}`;
+    allBtn.innerHTML = `<span>Cả sách</span><span class="pill-sub">${allKnown}/${allGrammar.length}</span>`;
+    allBtn.addEventListener("click", () => {
+      state.grammar.unitNum = "all";
+      rebuildGrammarDeck();
+      renderGrammarAll();
+    });
+    el.grammarUnitPills.appendChild(allBtn);
+
+    grammarUnits.forEach((u) => {
+      const known = u.items.filter((g) => state.grammar.progress[g.id] === "known").length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `pill-btn ${u.unit === state.grammar.unitNum ? "is-active" : ""}`;
+      btn.innerHTML = `<span>${escapeHtml(u.title)}</span><span class="pill-sub">${known}/${u.items.length}</span>`;
+      btn.addEventListener("click", () => {
+        state.grammar.unitNum = u.unit;
+        rebuildGrammarDeck();
+        renderGrammarAll();
+      });
+      el.grammarUnitPills.appendChild(btn);
+    });
+
+    if (el.grammarUnitSubtitle) {
+      if (state.grammar.unitNum === "all") {
+        el.grammarUnitSubtitle.textContent = `Toàn bộ 10 Unit · ${allGrammar.length} mẫu ngữ pháp N3`;
+      } else {
+        const cur = getGrammarUnitObj(state.grammar.unitNum);
+        el.grammarUnitSubtitle.textContent = cur ? cur.subtitle : "Chọn Unit";
+      }
+    }
+  }
+
+  function renderGrammarExamplesHtml(examples, limit = 2) {
+    return (examples || [])
+      .slice(0, limit)
+      .map(
+        (ex) => `<div class="grammar-ex-row">
+          <p class="vocab-example-jp">${escapeHtml(ex.jp)}</p>
+          <p class="vocab-example-vi">${escapeHtml(ex.vi)}</p>
+        </div>`
+      )
+      .join("");
+  }
+
+  function renderGrammarStage() {
+    if (!el.grammarFlashcardView) return;
+    const hasCards = state.grammar.deck.length > 0;
+    el.grammarEmptyState.classList.toggle("is-hidden", hasCards);
+
+    if (!hasCards) {
+      el.grammarFlashcardView.classList.add("is-hidden");
+      el.grammarListView.classList.add("is-hidden");
+      return;
+    }
+
+    el.grammarFlashcardView.classList.toggle("is-hidden", state.grammar.view !== "flashcard");
+    el.grammarListView.classList.toggle("is-hidden", state.grammar.view !== "list");
+
+    if (state.grammar.view === "list") {
+      renderGrammarListView();
+      return;
+    }
+
+    const item = state.grammar.deck[state.grammar.currentIndex];
+    const total = state.grammar.deck.length;
+    const loc = `#${item.num} · ${item.unitTitle}`;
+
+    el.grammarDeckContextLabel.textContent =
+      state.grammar.unitNum === "all" ? `Cả sách · ${item.unitTitle}` : item.unitTitle;
+    el.grammarDeckCounter.textContent = `${state.grammar.currentIndex + 1} / ${total}`;
+    el.grammarDeckProgressFill.style.width = `${((state.grammar.currentIndex + 1) / total) * 100}%`;
+
+    el.grammarCardPerspective.classList.toggle("is-hidden", state.grammar.showBreakdown);
+    el.grammarCardControls.classList.toggle("is-hidden", state.grammar.showBreakdown);
+    el.grammarBreakdownCard.classList.toggle("is-hidden", !state.grammar.showBreakdown);
+
+    el.grammarFrontLocation.textContent = loc;
+    el.grammarFrontPattern.textContent = item.pattern;
+    if (item.meaningJp) {
+      el.grammarFrontMeaningJp.textContent = item.meaningJp;
+      el.grammarFrontMeaningJp.classList.remove("is-hidden");
+    } else {
+      el.grammarFrontMeaningJp.classList.add("is-hidden");
+    }
+    applyStatusBadge(el.grammarFrontStatus, state.grammar.progress[item.id]);
+
+    el.grammarBackPatternSmall.textContent = item.pattern;
+    el.grammarBackLocation.textContent = loc;
+    el.grammarBackFormation.textContent = item.formation;
+    el.grammarBackMeaning.textContent = item.meaning;
+    el.grammarBackExamples.innerHTML = renderGrammarExamplesHtml(item.examples, 2);
+
+    el.grammarFlashcard.classList.toggle("is-flipped", state.grammar.isFlipped);
+
+    if (state.grammar.showBreakdown) {
+      el.grammarBdPattern.textContent = item.pattern;
+      el.grammarBdFormation.textContent = item.formation;
+      el.grammarBdMeaning.textContent = item.meaning;
+      el.grammarBdFormationDetail.textContent = `Cách kết hợp: ${item.formation}`;
+      el.grammarBdMeaningJp.textContent = item.meaningJp ? `Nghĩa gốc (JP): ${item.meaningJp}` : "";
+      el.grammarBdExamples.innerHTML = renderGrammarExamplesHtml(item.examples, 6);
+      el.grammarBdNotes.textContent =
+        item.notes || "Đọc kỹ ví dụ và đặt câu mới theo công thức kết hợp để ghi nhớ tự nhiên.";
+    }
+
+    el.grammarPrevBtn.disabled = total <= 1;
+    el.grammarNextBtn.disabled = total <= 1;
+  }
+
+  function renderGrammarListView() {
+    el.grammarGrid.innerHTML = "";
+    state.grammar.deck.forEach((item, index) => {
+      const status = state.grammar.progress[item.id];
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = `kanji-tile ${status === "known" ? "is-known" : ""} ${
+        status === "forgot" ? "is-forgot" : ""
+      }`;
+      tile.innerHTML = `
+        <div class="tile-top">
+          <span class="grammar-tile-pattern">${escapeHtml(item.pattern)}</span>
+          <span class="tile-status-dot"></span>
+        </div>
+        <div class="tile-hv">#${item.num} · ${escapeHtml(item.formation)}</div>
+        <div class="tile-meaning">${escapeHtml(item.meaning)}</div>
+      `;
+      tile.addEventListener("click", () => {
+        state.grammar.view = "flashcard";
+        state.grammar.currentIndex = index;
+        state.grammar.isFlipped = false;
+        state.grammar.showBreakdown = false;
+        updateGrammarViewToggleUI();
+        renderGrammarStage();
+      });
+      el.grammarGrid.appendChild(tile);
+    });
+  }
+
+  function updateGrammarFilterUI() {
+    el.grammarFilterBtns.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.grammarFilter === state.grammar.filter);
+    });
+  }
+
+  function updateGrammarViewToggleUI() {
+    el.grammarViewBtns.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.grammarView === state.grammar.view);
+    });
+  }
+
+  function renderGrammarAll() {
+    renderGlobalProgress();
+    renderGrammarUnitPills();
+    updateGrammarFilterCounts();
+    updateGrammarFilterUI();
+    updateGrammarViewToggleUI();
+    renderGrammarStage();
+  }
+
+  function flipGrammarCard() {
+    if (state.grammar.showBreakdown || state.grammar.deck.length === 0) return;
+    state.grammar.isFlipped = !state.grammar.isFlipped;
+    el.grammarFlashcard.classList.toggle("is-flipped", state.grammar.isFlipped);
+  }
+
+  function goGrammarStep(delta) {
+    if (state.grammar.deck.length <= 1) return;
+    state.grammar.currentIndex =
+      (state.grammar.currentIndex + delta + state.grammar.deck.length) % state.grammar.deck.length;
+    state.grammar.isFlipped = false;
+    state.grammar.showBreakdown = false;
+    renderGrammarStage();
+  }
+
+  function markGrammarForgotAndInspect() {
+    const item = state.grammar.deck[state.grammar.currentIndex];
+    if (!item) return;
+    state.grammar.progress[item.id] = "forgot";
+    saveJson(GRAMMAR_STORAGE_KEY, state.grammar.progress);
+    state.grammar.showBreakdown = true;
+    renderGlobalProgress();
+    renderGrammarUnitPills();
+    updateGrammarFilterCounts();
+    renderGrammarStage();
+  }
+
+  function markGrammarKnownAndAdvance() {
+    const item = state.grammar.deck[state.grammar.currentIndex];
+    if (!item) return;
+    state.grammar.progress[item.id] = "known";
+    saveJson(GRAMMAR_STORAGE_KEY, state.grammar.progress);
+    state.grammar.showBreakdown = false;
+    state.grammar.isFlipped = false;
+    if (state.grammar.filter === "forgot") {
+      rebuildGrammarDeck(false);
+    } else if (state.grammar.deck.length > 1) {
+      state.grammar.currentIndex = (state.grammar.currentIndex + 1) % state.grammar.deck.length;
+    }
+    renderGrammarAll();
+  }
+
+  function keepGrammarForgotAndAdvance() {
+    state.grammar.showBreakdown = false;
+    state.grammar.isFlipped = false;
+    if (state.grammar.deck.length > 1) {
+      state.grammar.currentIndex = (state.grammar.currentIndex + 1) % state.grammar.deck.length;
+    }
+    renderGrammarStage();
+  }
+
+  function shuffleGrammarDeck() {
+    if (state.grammar.deck.length <= 1) return;
+    for (let i = state.grammar.deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [state.grammar.deck[i], state.grammar.deck[j]] = [state.grammar.deck[j], state.grammar.deck[i]];
+    }
+    state.grammar.currentIndex = 0;
+    state.grammar.isFlipped = false;
+    state.grammar.showBreakdown = false;
+    renderGrammarStage();
+  }
+
+  // ==========================================
   // SHARED HELPERS & KANJI ACTIONS
   // ==========================================
   function applyStatusBadge(node, status) {
@@ -1007,20 +1831,6 @@
     } else {
       node.textContent = "";
     }
-  }
-
-  function renderPlaceholders() {
-    const html = weeks
-      .map(
-        (w) => `
-      <div class="placeholder-week-card">
-        <strong>${escapeHtml(w.title)}</strong>
-        <span>${escapeHtml(w.subtitle)}</span>
-      </div>`
-      )
-      .join("");
-    el.vocabWeeksPreview.innerHTML = html;
-    el.grammarWeeksPreview.innerHTML = html;
   }
 
   function updateFilterUI() {
@@ -1111,6 +1921,7 @@
   function normalizeText(str) {
     return (str || "")
       .toLowerCase()
+      .replace(/[〜～]/g, "~")
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/đ/g, "d");
@@ -1129,6 +1940,8 @@
 
   function renderSearchResults(query) {
     const allKanji = getAllItems();
+    const allVocab = getAllVocabItems();
+    const allGrammar = getAllGrammarItems();
     const q = normalizeText(query.trim());
 
     const kanjiMatches = (q
@@ -1139,8 +1952,26 @@
               .join(" ")}`
           ).includes(q)
         )
-      : allKanji.slice(0, 6)
+      : allKanji.slice(0, 4)
     ).map((k) => ({ kind: "kanji", item: k }));
+
+    const vocabMatches = (q
+      ? allVocab.filter((v) =>
+          normalizeText(
+            `#${v.num} ${v.num} ${v.word} ${v.reading} ${v.hanViet} ${v.meaning} ${v.example}`
+          ).includes(q)
+        )
+      : allVocab.slice(0, 4)
+    ).map((v) => ({ kind: "vocab", item: v }));
+
+    const grammarMatches = (q
+      ? allGrammar.filter((g) =>
+          normalizeText(
+            `#${g.num} ${g.num} ${g.pattern} ${g.meaning} ${g.meaningJp} ${g.formation} ${g.notes}`
+          ).includes(q)
+        )
+      : allGrammar.slice(0, 4)
+    ).map((g) => ({ kind: "grammar", item: g }));
 
     const radMatches = (q
       ? radicals.filter((r) =>
@@ -1148,18 +1979,23 @@
             `bo ${r.num} ${r.radical} ${r.variants} ${r.hanViet} ${r.meaning} ${r.examples.join(" ")}`
           ).includes(q)
         )
-      : radicals.slice(0, 6)
+      : radicals.slice(0, 4)
     ).map((r) => ({ kind: "radical", item: r }));
 
-    const combined = [...kanjiMatches.slice(0, 15), ...radMatches.slice(0, 15)];
+    const combined = [
+      ...kanjiMatches.slice(0, 10),
+      ...vocabMatches.slice(0, 10),
+      ...grammarMatches.slice(0, 10),
+      ...radMatches.slice(0, 8)
+    ];
 
     if (combined.length === 0) {
-      el.searchResults.innerHTML = `<div class="search-item-loc">Không tìm thấy chữ Hán hoặc bộ thủ phù hợp.</div>`;
+      el.searchResults.innerHTML = `<div class="search-item-loc">Không tìm thấy chữ Hán, từ vựng, ngữ pháp hoặc bộ thủ phù hợp.</div>`;
       return;
     }
 
     el.searchResults.innerHTML = "";
-    combined.slice(0, 26).forEach((entry) => {
+    combined.slice(0, 32).forEach((entry) => {
       const row = document.createElement("button");
       row.type = "button";
       row.className = "search-item";
@@ -1178,6 +2014,7 @@
         `;
         row.addEventListener("click", () => {
           closeSearch();
+          switchLevel("N3");
           switchModule("kanji");
           state.weekNum = k.week;
           state.dayNum = k.day;
@@ -1187,6 +2024,57 @@
           const idx = state.deck.findIndex((x) => x.id === k.id);
           state.currentIndex = idx >= 0 ? idx : 0;
           renderAll();
+        });
+      } else if (entry.kind === "vocab") {
+        const v = entry.item;
+        row.innerHTML = `
+          <div class="search-item-left">
+            <span class="search-item-kanji search-item-wide">${escapeHtml(v.word)}</span>
+            <div>
+              <div><strong>${escapeHtml(v.reading)}</strong>${
+                v.hanViet ? ` · ${escapeHtml(v.hanViet)}` : ""
+              }</div>
+              <div class="search-item-loc">${escapeHtml(v.meaning)}</div>
+            </div>
+          </div>
+          <span class="search-item-loc">Từ vựng #${v.num} · ${escapeHtml(v.unitTitle)}</span>
+        `;
+        row.addEventListener("click", () => {
+          closeSearch();
+          switchLevel("N3");
+          switchModule("vocab");
+          state.vocab.unitNum = v.unit;
+          state.vocab.chunkIdx = "all";
+          state.vocab.filter = "all";
+          state.vocab.view = "flashcard";
+          rebuildVocabDeck();
+          const idx = state.vocab.deck.findIndex((x) => x.id === v.id);
+          state.vocab.currentIndex = idx >= 0 ? idx : 0;
+          renderVocabAll();
+        });
+      } else if (entry.kind === "grammar") {
+        const g = entry.item;
+        row.innerHTML = `
+          <div class="search-item-left">
+            <span class="search-item-kanji search-item-wide">${escapeHtml(g.pattern)}</span>
+            <div>
+              <div><strong>${escapeHtml(g.meaning)}</strong></div>
+              <div class="search-item-loc">${escapeHtml(g.formation)}</div>
+            </div>
+          </div>
+          <span class="search-item-loc">Ngữ pháp #${g.num} · ${escapeHtml(g.unitTitle)}</span>
+        `;
+        row.addEventListener("click", () => {
+          closeSearch();
+          switchLevel("N3");
+          switchModule("grammar");
+          state.grammar.unitNum = g.unit;
+          state.grammar.filter = "all";
+          state.grammar.view = "flashcard";
+          rebuildGrammarDeck();
+          const idx = state.grammar.deck.findIndex((x) => x.id === g.id);
+          state.grammar.currentIndex = idx >= 0 ? idx : 0;
+          renderGrammarAll();
         });
       } else {
         const r = entry.item;
@@ -1225,15 +2113,25 @@
     el.mobileMenuBtn.setAttribute("aria-expanded", String(shouldOpen));
   }
 
+  function switchLevel(levelName) {
+    if (!LEVEL_DATA[levelName]) return;
+    state.level = levelName;
+    el.levelBtns.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.level === levelName);
+    });
+    if (el.brandLevelBadge) el.brandLevelBadge.textContent = levelName;
+    toggleMobileMenu(false);
+    syncLevelPanelVisibility();
+    renderGlobalProgress();
+  }
+
   function switchModule(moduleName) {
     state.module = moduleName;
     el.moduleTabs.forEach((tab) => {
       tab.classList.toggle("is-active", tab.dataset.module === moduleName);
     });
-    Object.entries(el.modulePanels).forEach(([key, panel]) => {
-      panel.classList.toggle("is-active", key === moduleName);
-    });
     toggleMobileMenu(false);
+    syncLevelPanelVisibility();
     renderGlobalProgress();
   }
 
@@ -1246,6 +2144,17 @@
   }
 
   // Event Listeners
+  el.levelBtns.forEach((btn) => {
+    btn.addEventListener("click", () => switchLevel(btn.dataset.level));
+  });
+
+  if (el.switchToN3Btn) {
+    el.switchToN3Btn.addEventListener("click", () => switchLevel("N3"));
+  }
+  if (el.switchToRadicalsBtn) {
+    el.switchToRadicalsBtn.addEventListener("click", () => switchModule("radicals"));
+  }
+
   el.moduleTabs.forEach((tab) => {
     tab.addEventListener("click", () => switchModule(tab.dataset.module));
   });
@@ -1372,6 +2281,118 @@
   el.radBdKeepForgotBtn.addEventListener("click", keepRadForgotAndAdvance);
   el.radBdMarkKnownBtn.addEventListener("click", markRadKnownAndAdvance);
 
+  // Vocabulary listeners
+  el.vocabFilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.vocab.filter = btn.dataset.vocabFilter;
+      rebuildVocabDeck();
+      renderVocabAll();
+    });
+  });
+
+  el.vocabViewBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.vocab.view = btn.dataset.vocabView;
+      updateVocabViewToggleUI();
+      renderVocabStage();
+    });
+  });
+
+  if (el.vocabShuffleBtn) el.vocabShuffleBtn.addEventListener("click", shuffleVocabDeck);
+  if (el.vocabResetFilterBtn) {
+    el.vocabResetFilterBtn.addEventListener("click", () => {
+      state.vocab.filter = "all";
+      rebuildVocabDeck();
+      renderVocabAll();
+    });
+  }
+
+  if (el.vocabFlashcard) {
+    el.vocabFlashcard.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      flipVocabCard();
+    });
+  }
+  if (el.vocabFlipBackBtn) {
+    el.vocabFlipBackBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      flipVocabCard();
+    });
+  }
+  if (el.vocabFlipBtn) el.vocabFlipBtn.addEventListener("click", flipVocabCard);
+  if (el.vocabPrevBtn) el.vocabPrevBtn.addEventListener("click", () => goVocabStep(-1));
+  if (el.vocabNextBtn) el.vocabNextBtn.addEventListener("click", () => goVocabStep(1));
+  if (el.vocabForgotBtn) el.vocabForgotBtn.addEventListener("click", markVocabForgotAndInspect);
+  if (el.vocabKnownBtn) el.vocabKnownBtn.addEventListener("click", markVocabKnownAndAdvance);
+  if (el.vocabBdBackBtn) {
+    el.vocabBdBackBtn.addEventListener("click", () => {
+      state.vocab.showBreakdown = false;
+      renderVocabStage();
+    });
+  }
+  if (el.vocabBdKeepForgotBtn) {
+    el.vocabBdKeepForgotBtn.addEventListener("click", keepVocabForgotAndAdvance);
+  }
+  if (el.vocabBdMarkKnownBtn) {
+    el.vocabBdMarkKnownBtn.addEventListener("click", markVocabKnownAndAdvance);
+  }
+
+  // Grammar listeners
+  el.grammarFilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.grammar.filter = btn.dataset.grammarFilter;
+      rebuildGrammarDeck();
+      renderGrammarAll();
+    });
+  });
+
+  el.grammarViewBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.grammar.view = btn.dataset.grammarView;
+      updateGrammarViewToggleUI();
+      renderGrammarStage();
+    });
+  });
+
+  if (el.grammarShuffleBtn) el.grammarShuffleBtn.addEventListener("click", shuffleGrammarDeck);
+  if (el.grammarResetFilterBtn) {
+    el.grammarResetFilterBtn.addEventListener("click", () => {
+      state.grammar.filter = "all";
+      rebuildGrammarDeck();
+      renderGrammarAll();
+    });
+  }
+
+  if (el.grammarFlashcard) {
+    el.grammarFlashcard.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      flipGrammarCard();
+    });
+  }
+  if (el.grammarFlipBackBtn) {
+    el.grammarFlipBackBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      flipGrammarCard();
+    });
+  }
+  if (el.grammarFlipBtn) el.grammarFlipBtn.addEventListener("click", flipGrammarCard);
+  if (el.grammarPrevBtn) el.grammarPrevBtn.addEventListener("click", () => goGrammarStep(-1));
+  if (el.grammarNextBtn) el.grammarNextBtn.addEventListener("click", () => goGrammarStep(1));
+  if (el.grammarForgotBtn) el.grammarForgotBtn.addEventListener("click", markGrammarForgotAndInspect);
+  if (el.grammarKnownBtn) el.grammarKnownBtn.addEventListener("click", markGrammarKnownAndAdvance);
+  if (el.grammarBdBackBtn) {
+    el.grammarBdBackBtn.addEventListener("click", () => {
+      state.grammar.showBreakdown = false;
+      renderGrammarStage();
+    });
+  }
+  if (el.grammarBdKeepForgotBtn) {
+    el.grammarBdKeepForgotBtn.addEventListener("click", keepGrammarForgotAndAdvance);
+  }
+  if (el.grammarBdMarkKnownBtn) {
+    el.grammarBdMarkKnownBtn.addEventListener("click", markGrammarKnownAndAdvance);
+  }
+
   // Search listeners
   el.openSearchBtn.addEventListener("click", openSearch);
   el.closeSearchBtn.addEventListener("click", closeSearch);
@@ -1401,6 +2422,16 @@
         renderRadicalStage();
         return;
       }
+      if (state.module === "vocab" && state.vocab.showBreakdown) {
+        state.vocab.showBreakdown = false;
+        renderVocabStage();
+        return;
+      }
+      if (state.module === "grammar" && state.grammar.showBreakdown) {
+        state.grammar.showBreakdown = false;
+        renderGrammarStage();
+        return;
+      }
     }
 
     if (searchOpen) return;
@@ -1411,6 +2442,8 @@
       openSearch();
       return;
     }
+
+    if (state.module !== "radicals" && !hasLevelModuleData(state.level, state.module)) return;
 
     if (state.module === "kanji" && state.view === "flashcard") {
       if (e.code === "Space" && !state.showBreakdown) {
@@ -1446,13 +2479,51 @@
         e.preventDefault();
         markRadForgotAndInspect();
       }
+    } else if (state.module === "vocab" && state.vocab.view === "flashcard") {
+      if (e.code === "Space" && !state.vocab.showBreakdown) {
+        e.preventDefault();
+        flipVocabCard();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goVocabStep(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goVocabStep(1);
+      } else if (e.key === "1") {
+        e.preventDefault();
+        markVocabKnownAndAdvance();
+      } else if (e.key === "2") {
+        e.preventDefault();
+        markVocabForgotAndInspect();
+      }
+    } else if (state.module === "grammar" && state.grammar.view === "flashcard") {
+      if (e.code === "Space" && !state.grammar.showBreakdown) {
+        e.preventDefault();
+        flipGrammarCard();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goGrammarStep(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goGrammarStep(1);
+      } else if (e.key === "1") {
+        e.preventDefault();
+        markGrammarKnownAndAdvance();
+      } else if (e.key === "2") {
+        e.preventDefault();
+        markGrammarForgotAndInspect();
+      }
     }
   });
 
   // Init
-  renderPlaceholders();
+  switchLevel("N3");
   rebuildDeck();
   renderAll();
   rebuildRadDeck();
   renderRadicalsAll();
+  rebuildVocabDeck();
+  renderVocabAll();
+  rebuildGrammarDeck();
+  renderGrammarAll();
 })();

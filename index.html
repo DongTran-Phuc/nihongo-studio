@@ -21,7 +21,12 @@
           <span class="brand-kanji" aria-hidden="true">漢</span>
           <div class="brand-text">
             <span class="brand-name">Nihongo Studio</span>
-            <span class="brand-sub">Tối giản · Tập trung · Sâu sắc</span>
+            <span class="brand-level-badge" id="brand-level-badge">N3</span>
+          </div>
+          <div class="level-switcher" role="group" aria-label="Chọn trình độ JLPT">
+            <button class="level-btn" data-level="N5" type="button">N5</button>
+            <button class="level-btn" data-level="N4" type="button">N4</button>
+            <button class="level-btn is-active" data-level="N3" type="button">N3</button>
           </div>
         </div>
 
@@ -33,10 +38,10 @@
             214 Bộ thủ <span class="tab-count" id="total-radicals-badge">214</span>
           </button>
           <button class="module-tab" data-module="vocab" type="button">
-            Từ vựng <span class="tab-soon">Sắp tới</span>
+            Từ vựng <span class="tab-count" id="total-vocab-badge">880</span>
           </button>
           <button class="module-tab" data-module="grammar" type="button">
-            Ngữ pháp <span class="tab-soon">Sắp tới</span>
+            Ngữ pháp <span class="tab-count" id="total-grammar-badge">110</span>
           </button>
         </nav>
 
@@ -72,6 +77,14 @@
 
       <!-- Mobile Hamburger Drawer -->
       <nav id="mobile-nav-drawer" class="mobile-nav-drawer is-hidden" aria-label="Menu phân mục trên điện thoại">
+        <div class="mobile-level-row" role="group" aria-label="Chọn trình độ JLPT trên điện thoại">
+          <span class="mobile-level-label">Trình độ</span>
+          <div class="mobile-level-btns">
+            <button class="level-btn" data-level="N5" type="button">N5</button>
+            <button class="level-btn" data-level="N4" type="button">N4</button>
+            <button class="level-btn is-active" data-level="N3" type="button">N3</button>
+          </div>
+        </div>
         <button class="module-tab is-active" data-module="kanji" type="button">
           <span>Chữ Hán</span>
           <span class="tab-count" id="mobile-kanji-badge">336</span>
@@ -82,17 +95,32 @@
         </button>
         <button class="module-tab" data-module="vocab" type="button">
           <span>Từ vựng</span>
-          <span class="tab-soon">Sắp tới</span>
+          <span class="tab-count" id="mobile-vocab-badge">880</span>
         </button>
         <button class="module-tab" data-module="grammar" type="button">
           <span>Ngữ pháp</span>
-          <span class="tab-soon">Sắp tới</span>
+          <span class="tab-count" id="mobile-grammar-badge">110</span>
         </button>
       </nav>
     </header>
 
     <!-- Main Content -->
     <main class="main-container">
+      <!-- LEVEL PLACEHOLDER (N4 / N5) -->
+      <section id="level-coming-soon" class="level-coming-soon is-hidden" aria-label="Chưa có dữ liệu trình độ">
+        <div class="placeholder-panel">
+          <div class="placeholder-header">
+            <span class="bd-badge" id="level-soon-badge">JLPT N4</span>
+            <h2 id="level-soon-title">Chữ Hán · Trình độ N4</h2>
+            <p id="level-soon-desc">Dữ liệu trình độ N4 đang chờ bạn gửi tài liệu. Hệ thống sẽ tự động kích hoạt chế độ lật thẻ, tìm kiếm và theo dõi tiến độ riêng cho trình độ này ngay khi có dữ liệu.</p>
+          </div>
+          <div class="placeholder-footer level-soon-actions">
+            <button id="switch-to-n3-btn" class="btn-velvet" type="button">← Quay lại trình độ N3</button>
+            <button id="switch-to-radicals-btn" class="btn-white" type="button">Học 214 Bộ thủ (dùng chung)</button>
+          </div>
+        </div>
+      </section>
+
       <!-- MODULE 1: KANJI -->
       <section id="module-kanji" class="module-panel is-active" aria-label="Học Chữ Hán">
         <div class="curriculum-bar">
@@ -472,33 +500,358 @@
         </div>
       </section>
 
-      <!-- MODULE 3: VOCABULARY (PLACEHOLDER READY FOR DATA) -->
+      <!-- MODULE 3: VOCABULARY (MIMI KARA OBOERU N3 GOI — 880 TỪ) -->
       <section id="module-vocab" class="module-panel" aria-label="Học Từ vựng">
-        <div class="placeholder-panel">
-          <div class="placeholder-header">
-            <span class="bd-badge">Từ vựng</span>
-            <h2>Lộ trình Từ vựng theo Tuần</h2>
-            <p>Khung giao diện đã đồng bộ theo hệ thống 6 tuần. Khi bạn gửi dữ liệu từ vựng, module sẽ tự động kích hoạt chế độ lật thẻ &amp; lọc từ chưa nhớ tương tự Chữ Hán.</p>
+        <div class="curriculum-bar">
+          <div class="week-row">
+            <span class="selector-label">Bài học</span>
+            <div id="vocab-unit-pills" class="pill-group" role="tablist" aria-label="Chọn bài từ vựng"></div>
           </div>
-          <div class="placeholder-weeks" id="vocab-weeks-preview"></div>
-          <div class="placeholder-footer">
-            <button class="btn-velvet switch-to-kanji-btn" type="button">← Quay lại học Chữ Hán</button>
+
+          <div class="day-row">
+            <span class="selector-label" id="vocab-unit-subtitle">Chọn nhóm từ</span>
+            <div id="vocab-chunk-pills" class="pill-group" role="tablist" aria-label="Chọn nhóm từ"></div>
           </div>
+        </div>
+
+        <div class="study-toolbar">
+          <div class="toolbar-left">
+            <div class="segmented" role="group" aria-label="Lọc từ vựng">
+              <button class="seg-btn is-active" data-vocab-filter="all" type="button">
+                Tất cả (<span id="vocab-filter-all-count">0</span>)
+              </button>
+              <button class="seg-btn" data-vocab-filter="forgot" type="button">
+                Chưa nhớ (<span id="vocab-filter-forgot-count">0</span>)
+              </button>
+            </div>
+
+            <button id="vocab-shuffle-btn" class="ghost-btn" type="button" title="Xáo trộn thứ tự từ vựng">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              <span>Trộn thẻ</span>
+            </button>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="segmented" role="group" aria-label="Chế độ xem từ vựng">
+              <button class="seg-btn is-active" data-vocab-view="flashcard" type="button">Lật thẻ</button>
+              <button class="seg-btn" data-vocab-view="list" type="button">Danh sách</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="vocab-empty-state" class="empty-state is-hidden">
+          <div class="empty-box">
+            <p class="empty-kanji">語</p>
+            <h3>Không có từ nào trong mục "Chưa nhớ"</h3>
+            <p>Bạn đã ôn xong hoặc chưa đánh dấu từ nào là chưa nhớ trong phạm vi này.</p>
+            <button id="vocab-reset-filter-btn" class="btn-velvet" type="button">Xem tất cả từ vựng</button>
+          </div>
+        </div>
+
+        <div id="vocab-flashcard-view" class="study-stage">
+          <div class="deck-progress">
+            <div class="deck-progress-info">
+              <span id="vocab-deck-context-label">Unit 01 · Danh từ A</span>
+              <span id="vocab-deck-counter">1 / 30</span>
+            </div>
+            <div class="deck-progress-track">
+              <div id="vocab-deck-progress-fill" class="deck-progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="vocab-card-perspective" class="card-perspective">
+            <div id="vocab-flashcard" class="flashcard" tabindex="0" role="button" aria-label="Thẻ từ vựng, bấm để lật">
+              <div class="card-face card-front">
+                <div class="card-meta">
+                  <span class="meta-location" id="vocab-front-location">#1 · Unit 01</span>
+                  <span class="meta-status" id="vocab-front-status"></span>
+                </div>
+
+                <div class="front-center front-center-col">
+                  <div id="vocab-front-word" class="vocab-hero">男性</div>
+                  <div id="vocab-front-type" class="vocab-type-pill">Danh từ</div>
+                </div>
+
+                <div class="card-footer-hint">
+                  <span>Bấm vào thẻ hoặc nhấn <kbd>Space</kbd> để xem nghĩa &amp; ví dụ</span>
+                </div>
+              </div>
+
+              <div class="card-face card-back">
+                <div class="card-meta">
+                  <div class="back-mini-kanji">
+                    <span id="vocab-back-word-small" class="vocab-mini">男性</span>
+                    <span class="meta-location" id="vocab-back-location">#1 · Unit 01</span>
+                  </div>
+                  <button id="vocab-flip-back-btn" class="text-btn" type="button">Lật lại mặt từ</button>
+                </div>
+
+                <div class="back-summary">
+                  <div class="back-hv-row">
+                    <span id="vocab-back-reading" class="reading-pill">だんせい</span>
+                    <span id="vocab-back-hanviet" class="hanviet-badge">NAM TÍNH</span>
+                    <span id="vocab-back-type" class="vocab-type-pill">Danh từ</span>
+                  </div>
+                  <h2 id="vocab-back-meaning" class="back-meaning">Nam giới, đàn ông</h2>
+                </div>
+
+                <div class="vocab-back-blocks">
+                  <div class="vocab-example-box">
+                    <div class="words-label">Ví dụ thực tế</div>
+                    <div id="vocab-back-example" class="vocab-example-jp"></div>
+                    <div id="vocab-back-example-vi" class="vocab-example-vi"></div>
+                  </div>
+                  <div id="vocab-back-notes-wrap" class="vocab-notes-box is-hidden">
+                    <div class="words-label">Từ liên quan · Cụm từ hay dùng</div>
+                    <div id="vocab-back-notes" class="vocab-notes-text"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <article id="vocab-breakdown-card" class="breakdown-card is-hidden" aria-live="polite">
+            <div class="breakdown-header">
+              <div class="breakdown-identity">
+                <span id="vocab-bd-word" class="bd-vocab-word">男性</span>
+                <div>
+                  <div class="bd-tags">
+                    <span class="bd-badge">Ghi nhớ Từ vựng</span>
+                    <span id="vocab-bd-reading" class="reading-pill">だんせい</span>
+                    <span id="vocab-bd-hanviet" class="hanviet-badge">NAM TÍNH</span>
+                  </div>
+                  <h2 id="vocab-bd-meaning" class="bd-meaning">Nam giới, đàn ông</h2>
+                </div>
+              </div>
+              <button id="vocab-bd-back-btn" class="text-btn" type="button">← Quay lại thẻ</button>
+            </div>
+
+            <div class="breakdown-grid">
+              <section class="bd-block">
+                <h3 class="bd-block-title">1. Câu ví dụ trong sách</h3>
+                <p id="vocab-bd-example" class="vocab-example-jp"></p>
+                <p id="vocab-bd-example-vi" class="vocab-example-vi"></p>
+              </section>
+
+              <section class="bd-block bd-block-mnemonic">
+                <h3 class="bd-block-title">2. Cụm từ · Từ ghép · Trái / Đồng nghĩa</h3>
+                <p id="vocab-bd-notes" class="bd-mnemonic-text"></p>
+              </section>
+            </div>
+
+            <div class="breakdown-actions">
+              <button id="vocab-bd-keep-forgot-btn" class="btn-velvet" type="button">
+                Lưu mục Chưa nhớ &amp; Tiếp tục →
+              </button>
+              <button id="vocab-bd-mark-known-btn" class="btn-white" type="button">
+                Đã hiểu, đánh dấu nhớ ✓
+              </button>
+            </div>
+          </article>
+
+          <div id="vocab-card-controls" class="card-controls">
+            <div class="eval-actions">
+              <button id="vocab-forgot-btn" class="btn-velvet" type="button">
+                <span>Chưa nhớ · Xem ví dụ &amp; cụm từ</span>
+                <kbd>2</kbd>
+              </button>
+              <button id="vocab-known-btn" class="btn-white" type="button">
+                <span>Đã nhớ</span>
+                <kbd>1</kbd>
+              </button>
+            </div>
+
+            <div class="nav-actions">
+              <button id="vocab-prev-btn" class="nav-btn" type="button">← Thẻ trước</button>
+              <button id="vocab-flip-btn" class="nav-btn" type="button">Lật thẻ (<kbd>Space</kbd>)</button>
+              <button id="vocab-next-btn" class="nav-btn" type="button">Thẻ sau →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="vocab-list-view" class="list-view is-hidden">
+          <div id="vocab-grid" class="kanji-grid"></div>
         </div>
       </section>
 
-      <!-- MODULE 4: GRAMMAR (PLACEHOLDER READY FOR DATA) -->
+      <!-- MODULE 4: GRAMMAR (MIMI KARA OBOERU N3 BUNPOU — 110 MẪU) -->
       <section id="module-grammar" class="module-panel" aria-label="Học Ngữ pháp">
-        <div class="placeholder-panel">
-          <div class="placeholder-header">
-            <span class="bd-badge">Ngữ pháp</span>
-            <h2>Lộ trình Ngữ pháp theo Tuần</h2>
-            <p>Cấu trúc mẫu câu, cách chia và ví dụ sẽ được bố trí theo từng tuần và ngày học trong khung nền đen · đỏ nhung tối giản.</p>
+        <div class="curriculum-bar">
+          <div class="week-row">
+            <span class="selector-label">Bài học</span>
+            <div id="grammar-unit-pills" class="pill-group" role="tablist" aria-label="Chọn Unit ngữ pháp"></div>
           </div>
-          <div class="placeholder-weeks" id="grammar-weeks-preview"></div>
-          <div class="placeholder-footer">
-            <button class="btn-velvet switch-to-kanji-btn" type="button">← Quay lại học Chữ Hán</button>
+          <div class="day-row">
+            <span class="selector-label" id="grammar-unit-subtitle">10 Unit · 110 mẫu câu N3</span>
           </div>
+        </div>
+
+        <div class="study-toolbar">
+          <div class="toolbar-left">
+            <div class="segmented" role="group" aria-label="Lọc ngữ pháp">
+              <button class="seg-btn is-active" data-grammar-filter="all" type="button">
+                Tất cả (<span id="grammar-filter-all-count">0</span>)
+              </button>
+              <button class="seg-btn" data-grammar-filter="forgot" type="button">
+                Chưa nhớ (<span id="grammar-filter-forgot-count">0</span>)
+              </button>
+            </div>
+
+            <button id="grammar-shuffle-btn" class="ghost-btn" type="button" title="Xáo trộn thứ tự mẫu câu">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              <span>Trộn thẻ</span>
+            </button>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="segmented" role="group" aria-label="Chế độ xem ngữ pháp">
+              <button class="seg-btn is-active" data-grammar-view="flashcard" type="button">Lật thẻ</button>
+              <button class="seg-btn" data-grammar-view="list" type="button">Danh sách</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="grammar-empty-state" class="empty-state is-hidden">
+          <div class="empty-box">
+            <p class="empty-kanji">文</p>
+            <h3>Không có mẫu câu nào trong mục "Chưa nhớ"</h3>
+            <p>Bạn đã ôn xong hoặc chưa đánh dấu mẫu ngữ pháp nào là chưa nhớ trong phạm vi này.</p>
+            <button id="grammar-reset-filter-btn" class="btn-velvet" type="button">Xem tất cả mẫu câu</button>
+          </div>
+        </div>
+
+        <div id="grammar-flashcard-view" class="study-stage">
+          <div class="deck-progress">
+            <div class="deck-progress-info">
+              <span id="grammar-deck-context-label">Unit 01</span>
+              <span id="grammar-deck-counter">1 / 8</span>
+            </div>
+            <div class="deck-progress-track">
+              <div id="grammar-deck-progress-fill" class="deck-progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="grammar-card-perspective" class="card-perspective">
+            <div id="grammar-flashcard" class="flashcard" tabindex="0" role="button" aria-label="Thẻ ngữ pháp, bấm để lật">
+              <div class="card-face card-front">
+                <div class="card-meta">
+                  <span class="meta-location" id="grammar-front-location">#1 · Unit 01</span>
+                  <span class="meta-status" id="grammar-front-status"></span>
+                </div>
+
+                <div class="front-center front-center-col">
+                  <div id="grammar-front-pattern" class="grammar-hero">〜ことにしている</div>
+                  <div id="grammar-front-meaning-jp" class="vocab-type-pill"></div>
+                </div>
+
+                <div class="card-footer-hint">
+                  <span>Bấm vào thẻ hoặc nhấn <kbd>Space</kbd> để xem cấu trúc &amp; ví dụ</span>
+                </div>
+              </div>
+
+              <div class="card-face card-back">
+                <div class="card-meta">
+                  <div class="back-mini-kanji">
+                    <span id="grammar-back-pattern-small" class="vocab-mini">〜ことにしている</span>
+                    <span class="meta-location" id="grammar-back-location">#1 · Unit 01</span>
+                  </div>
+                  <button id="grammar-flip-back-btn" class="text-btn" type="button">Lật lại mặt mẫu câu</button>
+                </div>
+
+                <div class="back-summary">
+                  <div class="back-hv-row">
+                    <span id="grammar-back-formation" class="grammar-formation-pill">Vる / Vない + ことにしている</span>
+                  </div>
+                  <h2 id="grammar-back-meaning" class="back-meaning">Quyết định làm (thói quen cá nhân)</h2>
+                </div>
+
+                <div class="vocab-back-blocks">
+                  <div class="vocab-example-box">
+                    <div class="words-label">Ví dụ minh họa</div>
+                    <div id="grammar-back-examples" class="grammar-examples-list"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <article id="grammar-breakdown-card" class="breakdown-card is-hidden" aria-live="polite">
+            <div class="breakdown-header">
+              <div class="breakdown-identity">
+                <span id="grammar-bd-pattern" class="bd-grammar-pattern">〜ことにしている</span>
+                <div>
+                  <div class="bd-tags">
+                    <span class="bd-badge">Phân tích Ngữ pháp</span>
+                    <span id="grammar-bd-formation" class="grammar-formation-pill"></span>
+                  </div>
+                  <h2 id="grammar-bd-meaning" class="bd-meaning"></h2>
+                </div>
+              </div>
+              <button id="grammar-bd-back-btn" class="text-btn" type="button">← Quay lại thẻ</button>
+            </div>
+
+            <div class="breakdown-grid">
+              <section class="bd-block">
+                <h3 class="bd-block-title">1. Giải thích tiếng Nhật &amp; Cách chia (接続)</h3>
+                <p id="grammar-bd-formation-detail" class="bd-text"></p>
+                <p id="grammar-bd-meaning-jp" class="vocab-example-vi"></p>
+              </section>
+
+              <section class="bd-block">
+                <h3 class="bd-block-title">2. Câu ví dụ trong sách</h3>
+                <div id="grammar-bd-examples" class="grammar-examples-list"></div>
+              </section>
+
+              <section class="bd-block bd-block-mnemonic">
+                <h3 class="bd-block-title">3. Lưu ý cách dùng &amp; Phân biệt</h3>
+                <p id="grammar-bd-notes" class="bd-mnemonic-text"></p>
+              </section>
+            </div>
+
+            <div class="breakdown-actions">
+              <button id="grammar-bd-keep-forgot-btn" class="btn-velvet" type="button">
+                Lưu mục Chưa nhớ &amp; Tiếp tục →
+              </button>
+              <button id="grammar-bd-mark-known-btn" class="btn-white" type="button">
+                Đã hiểu, đánh dấu nhớ ✓
+              </button>
+            </div>
+          </article>
+
+          <div id="grammar-card-controls" class="card-controls">
+            <div class="eval-actions">
+              <button id="grammar-forgot-btn" class="btn-velvet" type="button">
+                <span>Chưa nhớ · Xem cách chia &amp; lưu ý</span>
+                <kbd>2</kbd>
+              </button>
+              <button id="grammar-known-btn" class="btn-white" type="button">
+                <span>Đã nhớ</span>
+                <kbd>1</kbd>
+              </button>
+            </div>
+
+            <div class="nav-actions">
+              <button id="grammar-prev-btn" class="nav-btn" type="button">← Thẻ trước</button>
+              <button id="grammar-flip-btn" class="nav-btn" type="button">Lật thẻ (<kbd>Space</kbd>)</button>
+              <button id="grammar-next-btn" class="nav-btn" type="button">Thẻ sau →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="grammar-list-view" class="list-view is-hidden">
+          <div id="grammar-grid" class="kanji-grid"></div>
         </div>
       </section>
     </main>
@@ -508,14 +861,14 @@
   <div id="search-modal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="search-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="search-title">Tìm kiếm nhanh trong 336 Chữ Hán &amp; 214 Bộ thủ</h3>
+        <h3 id="search-title">Tìm kiếm nhanh trong 336 Chữ Hán, 214 Bộ thủ, 880 Từ vựng &amp; 110 Ngữ pháp</h3>
         <button id="close-search-btn" class="text-btn" type="button">Đóng <kbd>Esc</kbd></button>
       </div>
       <div class="search-input-wrap">
         <input
           id="search-input"
           type="text"
-          placeholder="Nhập chữ Hán, bộ thủ, âm Hán Việt (vd: TRÚ, NHÂN), Hiragana hoặc nghĩa..."
+          placeholder="Nhập chữ Hán, từ vựng, bộ thủ, âm Hán Việt, Hiragana hoặc nghĩa..."
           autocomplete="off"
         />
       </div>
@@ -540,6 +893,23 @@
   <script src="data/radicals2.js"></script>
   <script src="data/radicals3.js"></script>
   <script src="data/radical-art.js"></script>
+  <script src="data/vocab-unit01.js"></script>
+  <script src="data/vocab-unit02.js"></script>
+  <script src="data/vocab-unit03.js"></script>
+  <script src="data/vocab-unit04.js"></script>
+  <script src="data/vocab-unit05.js"></script>
+  <script src="data/vocab-unit06.js"></script>
+  <script src="data/vocab-unit07.js"></script>
+  <script src="data/vocab-unit08.js"></script>
+  <script src="data/vocab-unit09.js"></script>
+  <script src="data/vocab-unit10.js"></script>
+  <script src="data/vocab-unit11.js"></script>
+  <script src="data/vocab-unit12.js"></script>
+  <script src="data/grammar-unit01-02.js"></script>
+  <script src="data/grammar-unit03-04.js"></script>
+  <script src="data/grammar-unit05-06.js"></script>
+  <script src="data/grammar-unit07-08.js"></script>
+  <script src="data/grammar-unit09-10.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
