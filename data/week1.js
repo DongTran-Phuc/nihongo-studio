@@ -918,6 +918,150 @@ window.KANJI_WEEKS.push({
           mnemonic: "Hai bàn chân bước từng bước từ sườn đồi (阝) đi xuống → GIÁNG (xuống, rơi xuống)."
         }
       ]
+    },
+    {
+      day: 7,
+      title: "Ngày 7",
+      kanji: [
+        {
+          id: "w1d7-1",
+          kanji: "未",
+          hanViet: "VỊ",
+          reading: "み",
+          meaning: "Chưa, tương lai, chưa tới",
+          words: [
+            { word: "未定", hanViet: "VỊ ĐỊNH", reading: "みてい", meaning: "Chưa quyết định" },
+            { word: "未来", hanViet: "VỊ LAI", reading: "みらい", meaning: "Tương lai" },
+            { word: "〜未満", hanViet: "VỊ MÃN", reading: "みまん", meaning: "Chưa đến ~, dưới ~" }
+          ],
+          breakdown: [
+            { part: "木", name: "MỘC", meaning: "Cái cây" },
+            { part: "一 (nét trên ngắn)", name: "NHẤT", meaning: "Cành non mới mọc ở ngọn" }
+          ],
+          origin: "Chữ Chỉ sự: vẽ cái cây (木) có thêm một nét ngắn ở phần ngọn trên cùng, tượng trưng cho chồi non chưa mọc hết, nghĩa là 'chưa'.",
+          mnemonic: "Cây (木) có nét ngang trên ngắn hơn nét dưới — ngọn non CHƯA vươn dài hết → VỊ (chưa, tương lai)."
+        },
+        {
+          id: "w1d7-2",
+          kanji: "末",
+          hanViet: "MẠT",
+          reading: "まつ",
+          meaning: "Cuối, phần ngọn, kết thúc",
+          words: [
+            { word: "週末", hanViet: "CHU MẠT", reading: "しゅうまつ", meaning: "Cuối tuần" },
+            { word: "月末", hanViet: "NGUYỆT MẠT", reading: "げつまつ", meaning: "Cuối tháng" },
+            { word: "年末", hanViet: "NIÊN MẠT", reading: "ねんまつ", meaning: "Cuối năm" }
+          ],
+          breakdown: [
+            { part: "木", name: "MỘC", meaning: "Cái cây" },
+            { part: "一 (nét trên dài)", name: "NHẤT", meaning: "Phần ngọn tận cùng vươn dài" }
+          ],
+          origin: "Chữ Chỉ sự: vẽ cái cây (木) với nét ngang trên cùng dài hẳn ra, đánh dấu phần đầu ngọn cao nhất, điểm tận cùng.",
+          mnemonic: "Khác chữ Vị (未), nét ngang trên của Mạt (末) dài vượt ra tận cùng ngọn cây → MẠT (cuối cùng)."
+        },
+        {
+          id: "w1d7-3",
+          kanji: "若",
+          hanViet: "NHƯỢC",
+          reading: "わか・い",
+          meaning: "Trẻ trung, non nớt",
+          words: [
+            { word: "若い", hanViet: "NHƯỢC", reading: "わかい", meaning: "Trẻ, trẻ trung" }
+          ],
+          breakdown: [
+            { part: "艹", name: "THẢO", meaning: "Cây cỏ" },
+            { part: "右", name: "HỮU", meaning: "Bàn tay" }
+          ],
+          origin: "Chữ Tượng hình: vẽ người quỳ giơ tay hái ngọn cỏ non mềm (艹), từ nghĩa mềm non mở rộng thành trẻ tuổi.",
+          mnemonic: "Tay (右) khẽ hái ngọn cỏ non (艹) mới nhú → NHƯỢC (trẻ trung, tươi non)."
+        },
+        {
+          id: "w1d7-4",
+          kanji: "晩",
+          hanViet: "VÃN",
+          reading: "ばん",
+          meaning: "Buổi tối, muộn",
+          words: [
+            { word: "晩", hanViet: "VÃN", reading: "ばん", meaning: "Buổi tối" },
+            { word: "今晩", hanViet: "KIM VÃN", reading: "こんばん", meaning: "Tối nay" },
+            { word: "晩ご飯", hanViet: "VÃN PHẠN", reading: "ばんごはん", meaning: "Cơm tối" },
+            { word: "毎晩", hanViet: "MỖI VÃN", reading: "まいばん", meaning: "Mỗi tối" }
+          ],
+          breakdown: [
+            { part: "日", name: "NHẬT", meaning: "Mặt trời" },
+            { part: "免", name: "MIỄN", meaning: "Khuất đi, ẩn nấp" }
+          ],
+          origin: "Chữ Hình thanh & Hội ý: mặt trời (日) khuất dần (免) xuống đường chân trời báo hiệu trời chuyển tối.",
+          mnemonic: "Mặt trời (日) lặn khuất bóng (免) là lúc trời sập tối → VÃN (buổi tối)."
+        },
+        {
+          id: "w1d7-5",
+          kanji: "島",
+          hanViet: "ĐẢO",
+          reading: "とう / しま",
+          meaning: "Hòn đảo",
+          words: [
+            { word: "〇〇島", hanViet: "ĐẢO", reading: "とう", meaning: "Đảo OO" },
+            { word: "島", hanViet: "ĐẢO", reading: "しま", meaning: "Hòn đảo" }
+          ],
+          breakdown: [
+            { part: "鳥 (giản lược)", name: "ĐIỂU", meaning: "Con chim" },
+            { part: "山", name: "SƠN", meaning: "Ngọn núi" }
+          ],
+          origin: "Chữ Hội ý: ngọn núi (山) nhô lên giữa biển khơi là nơi chim biển (鳥) tìm đến đậu nghỉ.",
+          mnemonic: "Nơi chim biển (鳥) bay đến đậu trên ngọn núi (山) giữa đại dương → ĐẢO (hòn đảo)."
+        },
+        {
+          id: "w1d7-6",
+          kanji: "皿",
+          hanViet: "MÃNH",
+          reading: "さら",
+          meaning: "Cái đĩa, bát đĩa",
+          words: [
+            { word: "皿", hanViet: "MÃNH", reading: "さら", meaning: "Cái đĩa" },
+            { word: "灰皿", hanViet: "HÔI MÃNH", reading: "はいざら", meaning: "Gạt tàn thuốc" }
+          ],
+          breakdown: [
+            { part: "皿", name: "MÃNH", meaning: "Bộ Mãnh (đồ đựng nông lòng)" }
+          ],
+          origin: "Chữ Tượng hình: mô phỏng hình dáng chiếc đĩa hay bát đựng thức ăn có lòng trũng và chân đế ngang.",
+          mnemonic: "Khung chữ chia ngăn đặt trên nét đế ngang giống hệt chiếc đĩa bày thức ăn → MÃNH (cái đĩa)."
+        },
+        {
+          id: "w1d7-7",
+          kanji: "血",
+          hanViet: "HUYẾT",
+          reading: "けつ / ち",
+          meaning: "Máu, huyết",
+          words: [
+            { word: "出血", hanViet: "XUẤT HUYẾT", reading: "しゅっけつ", meaning: "Chảy máu, xuất huyết" },
+            { word: "血", hanViet: "HUYẾT", reading: "ち", meaning: "Máu" }
+          ],
+          breakdown: [
+            { part: "丶", name: "CHỦ", meaning: "Giọt máu" },
+            { part: "皿", name: "MÃNH", meaning: "Chén đựng tế lễ" }
+          ],
+          origin: "Chữ Chỉ sự: giọt máu (丶) nhỏ xuống chén đựng đồ tế lễ (皿) thời cổ đại.",
+          mnemonic: "Một giọt đỏ (丶) nhỏ vào trong chén (皿) → HUYẾT (máu)."
+        },
+        {
+          id: "w1d7-8",
+          kanji: "助",
+          hanViet: "TRỢ",
+          reading: "じょ / たす・ける",
+          meaning: "Giúp đỡ, cứu trợ",
+          words: [
+            { word: "救助", hanViet: "CỨU TRỢ", reading: "きゅうじょ", meaning: "Cứu trợ, cứu hộ" },
+            { word: "助ける", hanViet: "TRỢ", reading: "たすける", meaning: "Giúp đỡ, cứu giúp" }
+          ],
+          breakdown: [
+            { part: "且", name: "THẢ", meaning: "Bệ đỡ, xếp chồng" },
+            { part: "力", name: "LỰC", meaning: "Sức lực" }
+          ],
+          origin: "Chữ Hình thanh: dùng thêm sức lực (力) kê đỡ, nâng giúp (且) cho người khác vượt qua khó khăn.",
+          mnemonic: "Góp thêm sức lực (力) làm bệ nâng (且) cho người khác → TRỢ (giúp đỡ)."
+        }
+      ]
     }
   ]
 });

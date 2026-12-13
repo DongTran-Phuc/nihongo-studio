@@ -886,6 +886,137 @@ window.KANJI_WEEKS.push({
           mnemonic: "Chiếc thắt lưng buộc ngang eo với dải vải (巾) buông dài xuống dưới → ĐỚI (dải, thắt lưng, mang theo)."
         }
       ]
+    },
+    {
+      day: 7,
+      title: "Ngày 7",
+      kanji: [
+        {
+          id: "w4d7-1",
+          kanji: "細",
+          hanViet: "TẾ",
+          reading: "ほそ・い / こま・かい",
+          meaning: "Mảnh, thon nhỏ, chi tiết",
+          words: [
+            { word: "細い", hanViet: "TẾ", reading: "ほそい", meaning: "Mảnh, thon, gầy" },
+            { word: "細かい", hanViet: "TẾ", reading: "こまかい", meaning: "Nhỏ nhặt, chi tiết, tiền lẻ" }
+          ],
+          breakdown: [
+            { part: "糸", name: "MỊCH", meaning: "Sợi chỉ tơ" },
+            { part: "田", name: "ĐIỀN", meaning: "Thửa ruộng chia ô nhỏ" }
+          ],
+          origin: "Chữ Hình thanh & Hội ý: sợi chỉ tơ (糸) mảnh mai được dệt thành từng ô nhỏ li ti như ruộng lúa (田).",
+          mnemonic: "Sợi chỉ (糸) dệt mịn màng thành từng ô nhỏ (田) → TẾ (mảnh mai, chi tiết)."
+        },
+        {
+          id: "w4d7-2",
+          kanji: "戸",
+          hanViet: "HỘ",
+          reading: "と",
+          meaning: "Cánh cửa, hộ gia đình",
+          words: [
+            { word: "戸", hanViet: "HỘ", reading: "と", meaning: "Cánh cửa" },
+            { word: "雨戸", hanViet: "VŨ HỘ", reading: "あまど", meaning: "Cửa chớp chắn mưa" },
+            { word: "戸だな", hanViet: "HỘ", reading: "とだな", meaning: "Tủ đựng đồ" }
+          ],
+          breakdown: [
+            { part: "戸", name: "HỘ", meaning: "Bộ Hộ (một cánh cửa)" }
+          ],
+          origin: "Chữ Tượng hình: vẽ một nửa của cánh cửa cổng (門) — tượng trưng cho một cánh cửa ra vào nhà.",
+          mnemonic: "Một nửa của chữ Môn (門 - cổng hai cánh) chính là một cánh cửa nhà → HỘ (cửa)."
+        },
+        {
+          id: "w4d7-3",
+          kanji: "湖",
+          hanViet: "HỒ",
+          reading: "こ / みずうみ",
+          meaning: "Cái hồ nước",
+          words: [
+            { word: "びわ湖", hanViet: "HỒ", reading: "びわこ", meaning: "Hồ Biwa" },
+            { word: "湖", hanViet: "HỒ", reading: "みずうみ", meaning: "Cái hồ" }
+          ],
+          breakdown: [
+            { part: "氵", name: "THỦY", meaning: "Nước" },
+            { part: "胡", name: "HỒ", meaning: "Bao quanh, rộng lớn (gợi âm Hồ)" }
+          ],
+          origin: "Chữ Hình thanh: vùng nước (氵) rộng mênh mông đọng lại trong đất liền, chữ Hồ (胡) biểu âm.",
+          mnemonic: "Vùng nước (氵) mênh mông tên Hồ (胡) → HỒ (cái hồ)."
+        },
+        {
+          id: "w4d7-4",
+          kanji: "船",
+          hanViet: "THUYỀN",
+          reading: "せん / ふね / ふな",
+          meaning: "Con tàu, chiếc thuyền",
+          words: [
+            { word: "風船", hanViet: "PHONG THUYỀN", reading: "ふうせん", meaning: "Bóng bay" },
+            { word: "船長", hanViet: "THUYỀN TRƯỞNG", reading: "せんちょう", meaning: "Thuyền trưởng" },
+            { word: "船", hanViet: "THUYỀN", reading: "ふね", meaning: "Tàu, thuyền" },
+            { word: "船便", hanViet: "THUYỀN TIỆN", reading: "ふなびん", meaning: "Gửi đường biển" }
+          ],
+          breakdown: [
+            { part: "舟", name: "CHU", meaning: "Chiếc thuyền" },
+            { part: "八 + 口", name: "DUYÊN", meaning: "Dòng nước chảy qua khe" }
+          ],
+          origin: "Chữ Hình thanh: chiếc thuyền gỗ (舟) lướt đi trên dòng nước sông biển.",
+          mnemonic: "Chiếc thuyền (舟) chở người (八 + 口) ra khơi → THUYỀN (con tàu)."
+        },
+        {
+          id: "w4d7-5",
+          kanji: "角",
+          hanViet: "GIÁC",
+          reading: "かく / かど",
+          meaning: "Góc, sừng thú",
+          words: [
+            { word: "角度", hanViet: "GIÁC ĐỘ", reading: "かくど", meaning: "Góc độ" },
+            { word: "三角形", hanViet: "TAM GIÁC HÌNH", reading: "さんかくけい", meaning: "Hình tam giác" },
+            { word: "四角い", hanViet: "TỨ GIÁC", reading: "しかくい", meaning: "Vuông" },
+            { word: "角", hanViet: "GIÁC", reading: "かど", meaning: "Góc phố, góc cạnh" }
+          ],
+          breakdown: [
+            { part: "⺈ + 用", name: "SỪNG NHỌN", meaning: "Hình chiếc sừng thú có các đốt" }
+          ],
+          origin: "Chữ Tượng hình: vẽ chiếc sừng trâu nhọn có vân chia đốt bên trong, sau dùng chỉ góc nhọn, góc vuông.",
+          mnemonic: "Hình chiếc sừng nhọn hoắt chĩa góc ra → GIÁC (góc, sừng)."
+        },
+        {
+          id: "w4d7-6",
+          kanji: "夫",
+          hanViet: "PHU",
+          reading: "ふ / ふう / おっと",
+          meaning: "Người chồng, đàn ông trưởng thành",
+          words: [
+            { word: "夫妻", hanViet: "PHU THÊ", reading: "ふさい", meaning: "Vợ chồng" },
+            { word: "夫婦", hanViet: "PHU PHỤ", reading: "ふうふ", meaning: "Cặp vợ chồng" },
+            { word: "夫", hanViet: "PHU", reading: "おっと", meaning: "Chồng" }
+          ],
+          breakdown: [
+            { part: "大", name: "ĐẠI", meaning: "Người lớn đứng dang tay" },
+            { part: "一", name: "TRÂM CÀI", meaning: "Cây trâm búi tóc trưởng thành" }
+          ],
+          origin: "Chữ Chỉ sự: người đàn ông trưởng thành (大) đội mũ cài trâm ngang đầu (一), sẵn sàng gánh vác gia đình.",
+          mnemonic: "Người lớn (大) cài thêm trâm đội mũ trưởng thành (一) lên đầu để lập gia đình → PHU (người chồng)."
+        },
+        {
+          id: "w4d7-7",
+          kanji: "苦",
+          hanViet: "KHỔ",
+          reading: "く / くる・しい / にが・い",
+          meaning: "Đắng, khổ sở, vất vả, kém",
+          words: [
+            { word: "苦労", hanViet: "KHỔ LAO", reading: "くろう", meaning: "Vất vả, gian khổ" },
+            { word: "苦しい", hanViet: "KHỔ", reading: "くるしい", meaning: "Đau khổ, khó chịu" },
+            { word: "苦い", hanViet: "KHỔ", reading: "にがい", meaning: "Đắng" },
+            { word: "苦手（な）", hanViet: "KHỔ THỦ", reading: "にがて", meaning: "Kém về, không thích" }
+          ],
+          breakdown: [
+            { part: "艹", name: "THẢO", meaning: "Cỏ, cây thuốc" },
+            { part: "古", name: "CỔ", meaning: "Lâu năm (gợi âm)" }
+          ],
+          origin: "Chữ Hình thanh: loài thảo mộc (艹) mọc lâu năm có vị đắng chát, mở rộng thành nghĩa gian khổ, khó nhọc.",
+          mnemonic: "Loại cây cỏ (艹) lâu năm (古) nếm vào miệng thấy đắng ngắt → KHỔ (đắng, gian khổ)."
+        }
+      ]
     }
   ]
 });

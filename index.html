@@ -27,7 +27,7 @@
 
         <nav class="module-tabs" aria-label="Phân mục học tập">
           <button class="module-tab is-active" data-module="kanji" type="button">
-            Chữ Hán <span class="tab-count" id="total-kanji-badge">285</span>
+            Chữ Hán <span class="tab-count" id="total-kanji-badge">336</span>
           </button>
           <button class="module-tab" data-module="radicals" type="button">
             214 Bộ thủ <span class="tab-count" id="total-radicals-badge">214</span>
@@ -43,7 +43,7 @@
         <div class="topbar-actions">
           <div class="progress-pill" title="Tiến độ đã nhớ của mục hiện tại">
             <span class="progress-label">Đã nhớ</span>
-            <strong id="global-progress-text">0 / 285</strong>
+            <strong id="global-progress-text">0 / 336</strong>
           </div>
           <button id="open-search-btn" class="icon-btn" type="button" title="Tìm kiếm nhanh (/)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -74,7 +74,7 @@
       <nav id="mobile-nav-drawer" class="mobile-nav-drawer is-hidden" aria-label="Menu phân mục trên điện thoại">
         <button class="module-tab is-active" data-module="kanji" type="button">
           <span>Chữ Hán</span>
-          <span class="tab-count" id="mobile-kanji-badge">285</span>
+          <span class="tab-count" id="mobile-kanji-badge">336</span>
         </button>
         <button class="module-tab" data-module="radicals" type="button">
           <span>214 Bộ thủ</span>
@@ -108,7 +108,7 @@
         </div>
 
         <div class="study-toolbar">
-          <div class="toolbar-left">
+          <div class="toolbar-left" id="kanji-toolbar-left">
             <div class="segmented" role="group" aria-label="Lọc thẻ">
               <button class="seg-btn is-active" data-filter="all" type="button">
                 Tất cả (<span id="filter-all-count">0</span>)
@@ -134,6 +134,7 @@
             <div class="segmented" role="group" aria-label="Chế độ xem">
               <button class="seg-btn is-active" data-view="flashcard" type="button">Lật thẻ</button>
               <button class="seg-btn" data-view="list" type="button">Danh sách</button>
+              <button class="seg-btn" data-view="exercise" type="button">Bài tập</button>
             </div>
           </div>
         </div>
@@ -266,11 +267,19 @@
               <button id="next-btn" class="nav-btn" type="button">Thẻ sau →</button>
             </div>
           </div>
+
+          <div id="lesson-exercise-cta" class="lesson-exercise-cta">
+            <button id="open-lesson-ex-btn" class="lesson-ex-btn" type="button">
+              Làm bài tập Ngày 1 →
+            </button>
+          </div>
         </div>
 
         <div id="list-view" class="list-view is-hidden">
           <div id="kanji-grid" class="kanji-grid"></div>
         </div>
+
+        <div id="exercise-view" class="exercise-view is-hidden"></div>
       </section>
 
       <!-- MODULE 2: 214 BỘ THỦ -->
@@ -283,7 +292,7 @@
         </div>
 
         <div class="study-toolbar">
-          <div class="toolbar-left">
+          <div class="toolbar-left" id="kanji-toolbar-left">
             <div class="segmented" role="group" aria-label="Lọc bộ thủ">
               <button class="seg-btn is-active" data-rad-filter="all" type="button">
                 Tất cả (<span id="rad-filter-all-count">214</span>)
@@ -499,7 +508,7 @@
   <div id="search-modal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="search-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="search-title">Tìm kiếm nhanh trong 285 Chữ Hán &amp; 214 Bộ thủ</h3>
+        <h3 id="search-title">Tìm kiếm nhanh trong 336 Chữ Hán &amp; 214 Bộ thủ</h3>
         <button id="close-search-btn" class="text-btn" type="button">Đóng <kbd>Esc</kbd></button>
       </div>
       <div class="search-input-wrap">
@@ -521,6 +530,12 @@
   <script src="data/week4.js"></script>
   <script src="data/week5.js"></script>
   <script src="data/week6.js"></script>
+  <script src="data/exercises-week1.js"></script>
+  <script src="data/exercises-week2.js"></script>
+  <script src="data/exercises-week3.js"></script>
+  <script src="data/exercises-week4.js"></script>
+  <script src="data/exercises-week5.js"></script>
+  <script src="data/exercises-week6.js"></script>
   <script src="data/radicals1.js"></script>
   <script src="data/radicals2.js"></script>
   <script src="data/radicals3.js"></script>

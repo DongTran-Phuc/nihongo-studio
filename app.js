@@ -1,7 +1,9 @@
 (() => {
   const STORAGE_KEY = "nihongo_studio_progress_v1";
   const RAD_STORAGE_KEY = "nihongo_studio_radicals_progress_v1";
+  const EX_STORAGE_KEY = "nihongo_studio_exercise_scores_v1";
   const weeks = (window.KANJI_WEEKS || []).slice().sort((a, b) => a.week - b.week);
+  const exercises = window.KANJI_EXERCISES || {};
   const radicals = (window.KANJI_RADICALS || []).slice().sort((a, b) => a.num - b.num);
   const renderRadicalSvg = window.RADICAL_ART || (() => "");
 
@@ -27,6 +29,13 @@
     isFlipped: false,
     showBreakdown: false,
     progress: loadJson(STORAGE_KEY),
+
+    ex: {
+      answers: {},
+      submitted: false,
+      scores: loadJson(EX_STORAGE_KEY),
+      selectedDay: null
+    },
 
     rad: {
       strokeGroup: "all",
@@ -59,6 +68,7 @@
     weekPills: document.getElementById("week-pills"),
     dayPills: document.getElementById("day-pills"),
     weekSubtitle: document.getElementById("week-subtitle"),
+    kanjiToolbarLeft: document.getElementById("kanji-toolbar-left"),
     filterBtns: document.querySelectorAll("[data-filter]"),
     filterAllCount: document.getElementById("filter-all-count"),
     filterForgotCount: document.getElementById("filter-forgot-count"),
@@ -68,6 +78,9 @@
     resetFilterBtn: document.getElementById("reset-filter-btn"),
     flashcardView: document.getElementById("flashcard-view"),
     listView: document.getElementById("list-view"),
+    exerciseView: document.getElementById("exercise-view"),
+    lessonExerciseCta: document.getElementById("lesson-exercise-cta"),
+    openLessonExBtn: document.getElementById("open-lesson-ex-btn"),
     kanjiGrid: document.getElementById("kanji-grid"),
 
     deckContextLabel: document.getElementById("deck-context-label"),
@@ -269,6 +282,7 @@
       btn.addEventListener("click", () => {
         state.weekNum = w.week;
         state.dayNum = w.days[0].day;
+        resetExerciseAttempt();
         rebuildDeck();
         renderAll();
       });
@@ -292,6 +306,7 @@
     allBtn.innerHTML = `<span>Cả tuần</span><span class="pill-sub">${weekKnown}/${weekTotal}</span>`;
     allBtn.addEventListener("click", () => {
       state.dayNum = "all";
+      resetExerciseAttempt(7);
       rebuildDeck();
       renderAll();
     });
@@ -305,6 +320,7 @@
       btn.innerHTML = `<span>${d.title}</span><span class="pill-sub">${known}/${d.kanji.length}</span>`;
       btn.addEventListener("click", () => {
         state.dayNum = d.day;
+        resetExerciseAttempt();
         rebuildDeck();
         renderAll();
       });
@@ -312,7 +328,54 @@
     });
   }
 
+  function resetExerciseAttempt(selectedDay = null) {
+    state.ex.answers = {};
+    state.ex.submitted = false;
+    state.ex.selectedDay = selectedDay;
+  }
+
+  function getActiveExerciseDay() {
+    if (state.dayNum !== "all") return state.dayNum;
+    return state.ex.selectedDay || 7;
+  }
+
+  function updateLessonCta() {
+    if (!el.lessonExerciseCta || !el.openLessonExBtn) return;
+    const exDay = getActiveExerciseDay();
+    const weekEx = exercises[state.weekNum] || {};
+    const lessonEx = weekEx[exDay];
+    if (!lessonEx) {
+      el.lessonExerciseCta.classList.add("is-hidden");
+      return;
+    }
+    const qTotal = lessonEx.sections.reduce((sum, s) => sum + s.questions.length, 0);
+    el.lessonExerciseCta.classList.toggle("is-hidden", state.showBreakdown);
+    el.openLessonExBtn.textContent =
+      state.dayNum === "all"
+        ? `Làm đề Thực chiến Tuần ${state.weekNum} (${qTotal} câu) →`
+        : `Làm bài tập Tuần ${state.weekNum} · Ngày ${exDay} (${qTotal} câu) →`;
+  }
+
   function renderStage() {
+    if (el.kanjiToolbarLeft) {
+      el.kanjiToolbarLeft.classList.toggle("is-hidden", state.view === "exercise");
+    }
+
+    if (state.view === "exercise") {
+      el.emptyState.classList.add("is-hidden");
+      el.flashcardView.classList.add("is-hidden");
+      el.listView.classList.add("is-hidden");
+      if (el.exerciseView) {
+        el.exerciseView.classList.remove("is-hidden");
+        renderExerciseView();
+      }
+      return;
+    }
+
+    if (el.exerciseView) {
+      el.exerciseView.classList.add("is-hidden");
+    }
+
     const hasCards = state.deck.length > 0;
     el.emptyState.classList.toggle("is-hidden", hasCards);
 
@@ -329,6 +392,8 @@
       renderListView();
       return;
     }
+
+    updateLessonCta();
 
     const item = state.deck[state.currentIndex];
     const total = state.deck.length;
@@ -441,6 +506,247 @@
       });
       el.kanjiGrid.appendChild(tile);
     });
+  }
+
+  function formatExercisePrompt(text) {
+    return escapeHtml(text).replace(/【([^】]+)】/g, '<span class="ex-underline">$1</span>');
+  }
+
+  function renderExerciseView() {
+    if (!el.exerciseView) return;
+    const weekEx = exercises[state.weekNum] || {};
+    const exDay = getActiveExerciseDay();
+    const lessonEx = weekEx[exDay];
+
+    if (!lessonEx) {
+      el.exerciseView.innerHTML = `
+        <div class="empty-box">
+          <p class="empty-kanji">練</p>
+          <h3>Chưa có bài tập cho mục này</h3>
+          <p>Hãy chọn Ngày 1–7 để làm bài tập tương ứng.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const allQuestions = lessonEx.sections.flatMap((sec) => sec.questions);
+    const totalQ = allQuestions.length;
+    const answeredCount = allQuestions.filter((q) => state.ex.answers[q.num] !== undefined).length;
+    const scoreKey = `w${state.weekNum}d${exDay}`;
+    const savedScore = state.ex.scores[scoreKey];
+
+    let correctCount = 0;
+    if (state.ex.submitted) {
+      allQuestions.forEach((q) => {
+        if (state.ex.answers[q.num] === q.answer) correctCount++;
+      });
+    }
+
+    const daySwitcherHtml =
+      state.dayNum === "all"
+        ? `<div class="ex-day-switcher" role="group" aria-label="Chọn bài tập theo ngày">
+            <span class="selector-label">Bài tập ngày:</span>
+            ${[1, 2, 3, 4, 5, 6, 7]
+              .map((d) => {
+                const sc = state.ex.scores[`w${state.weekNum}d${d}`];
+                const sub = sc ? `${sc.best}/${sc.total}` : d === 7 ? "20 câu" : "16 câu";
+                return `<button type="button" class="pill-btn ${d === exDay ? "is-active" : ""}" data-ex-day="${d}">
+                  <span>${d === 7 ? "Ngày 7 · Thực chiến" : `Ngày ${d}`}</span>
+                  <span class="pill-sub">${sub}</span>
+                </button>`;
+              })
+              .join("")}
+          </div>`
+        : "";
+
+    const sectionsHtml = lessonEx.sections
+      .map((sec) => {
+        const qHtml = sec.questions
+          .map((q) => {
+            const chosen = state.ex.answers[q.num];
+            const isCorrect = state.ex.submitted && chosen === q.answer;
+            const isWrong = state.ex.submitted && chosen !== q.answer;
+            const cardClass = state.ex.submitted
+              ? isCorrect
+                ? "is-card-correct"
+                : "is-card-wrong"
+              : "";
+            const colsClass = q.options.length === 2 ? "cols-2" : "cols-4";
+            const optLabels = q.options.length === 2 ? ["a", "b"] : ["1", "2", "3", "4"];
+
+            const optsHtml = q.options
+              .map((opt, idx) => {
+                const classes = ["ex-opt-btn"];
+                let mark = "";
+                if (!state.ex.submitted) {
+                  if (chosen === idx) classes.push("is-selected");
+                } else {
+                  if (idx === q.answer) {
+                    classes.push("is-correct");
+                    mark = "✓";
+                  } else if (chosen === idx) {
+                    classes.push("is-wrong");
+                    mark = "✕";
+                  }
+                }
+                return `<button type="button" class="${classes.join(" ")}" data-qnum="${q.num}" data-opt="${idx}" ${
+                  state.ex.submitted ? "disabled" : ""
+                }>
+                  <span class="ex-opt-main">
+                    <span class="ex-opt-badge">${optLabels[idx] || idx + 1}</span>
+                    <span>${escapeHtml(opt)}</span>
+                  </span>
+                  ${mark ? `<span class="ex-opt-mark">${mark}</span>` : ""}
+                </button>`;
+              })
+              .join("");
+
+            const explainHtml =
+              state.ex.submitted && q.explanation
+                ? `<div class="ex-explanation"><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>`
+                : "";
+
+            return `<article class="ex-q-card ${cardClass}">
+              <div class="ex-q-prompt-row">
+                <span class="ex-q-num">${q.num}</span>
+                <div class="ex-q-prompt">${formatExercisePrompt(q.prompt)}</div>
+              </div>
+              <div class="ex-options ${colsClass}">${optsHtml}</div>
+              ${explainHtml}
+            </article>`;
+          })
+          .join("");
+
+        return `<section class="ex-section">
+          <div class="ex-section-head">
+            <div class="ex-section-jp">${escapeHtml(sec.instruction)}</div>
+            <div class="ex-section-vi">${escapeHtml(sec.instructionVi)}</div>
+          </div>
+          <div class="ex-questions">${qHtml}</div>
+        </section>`;
+      })
+      .join("");
+
+    const percent = totalQ ? Math.round((correctCount / totalQ) * 100) : 0;
+    const feedback =
+      percent >= 90
+        ? "Xuất sắc! Bạn đã nắm rất chắc bài học này."
+        : percent >= 70
+        ? "Khá tốt! Hãy xem lại các câu sai để nhớ sâu hơn."
+        : "Cần ôn thêm chút nữa — xem phần giải thích và lật thẻ lại nhé.";
+
+    const footerHtml = !state.ex.submitted
+      ? `<div class="ex-footer-bar">
+          <div class="ex-score-banner">
+            <span class="ex-score-main">Đã chọn ${answeredCount} / ${totalQ} câu</span>
+            <span class="ex-score-sub">Hoàn thành các câu hỏi rồi bấm Chấm điểm để xem đáp án và giải thích.</span>
+          </div>
+          <div class="ex-footer-actions">
+            <button type="button" class="ghost-btn" id="ex-reset-btn">Làm lại</button>
+            <button type="button" class="btn-velvet" id="ex-submit-btn">Chấm điểm (${answeredCount}/${totalQ})</button>
+          </div>
+        </div>`
+      : `<div class="ex-footer-bar">
+          <div class="ex-score-banner">
+            <span class="ex-score-main">Kết quả: ${correctCount} / ${totalQ} câu đúng (${percent}%)</span>
+            <span class="ex-score-sub">${feedback}</span>
+          </div>
+          <div class="ex-footer-actions">
+            <button type="button" class="ghost-btn" id="ex-back-cards-btn">Quay lại Lật thẻ</button>
+            <button type="button" class="btn-white" id="ex-reset-btn">Làm lại bài tập</button>
+            ${
+              exDay < 7
+                ? `<button type="button" class="btn-velvet" id="ex-next-day-btn">Học Ngày ${exDay + 1} →</button>`
+                : ""
+            }
+          </div>
+        </div>`;
+
+    el.exerciseView.innerHTML = `
+      <div class="ex-header-card">
+        <div class="ex-header-top">
+          <div>
+            <h2 class="ex-title">${escapeHtml(lessonEx.title)}</h2>
+            <p class="ex-subtitle">${escapeHtml(lessonEx.subtitle)}</p>
+          </div>
+          <div class="ex-stats">
+            <span class="ex-stat-pill">${answeredCount} / ${totalQ} đã trả lời</span>
+            ${
+              savedScore
+                ? `<span class="ex-stat-pill is-best">Điểm cao nhất: ${savedScore.best}/${savedScore.total} (${savedScore.percent}%)</span>`
+                : ""
+            }
+          </div>
+        </div>
+        ${daySwitcherHtml}
+      </div>
+      ${sectionsHtml}
+      ${footerHtml}
+    `;
+
+    el.exerciseView.querySelectorAll("[data-ex-day]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        resetExerciseAttempt(Number(btn.dataset.exDay));
+        renderExerciseView();
+      });
+    });
+
+    el.exerciseView.querySelectorAll(".ex-opt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (state.ex.submitted) return;
+        const qNum = Number(btn.dataset.qnum);
+        const optIdx = Number(btn.dataset.opt);
+        state.ex.answers[qNum] = optIdx;
+        renderExerciseView();
+      });
+    });
+
+    const resetBtn = el.exerciseView.querySelector("#ex-reset-btn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        resetExerciseAttempt(state.dayNum === "all" ? exDay : null);
+        renderExerciseView();
+        el.exerciseView.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    const submitBtn = el.exerciseView.querySelector("#ex-submit-btn");
+    if (submitBtn) {
+      submitBtn.addEventListener("click", () => {
+        state.ex.submitted = true;
+        let correct = 0;
+        allQuestions.forEach((q) => {
+          if (state.ex.answers[q.num] === q.answer) correct++;
+        });
+        const pct = totalQ ? Math.round((correct / totalQ) * 100) : 0;
+        const prev = state.ex.scores[scoreKey];
+        if (!prev || correct >= prev.best) {
+          state.ex.scores[scoreKey] = { best: correct, total: totalQ, percent: pct };
+          saveJson(EX_STORAGE_KEY, state.ex.scores);
+        }
+        renderExerciseView();
+      });
+    }
+
+    const backCardsBtn = el.exerciseView.querySelector("#ex-back-cards-btn");
+    if (backCardsBtn) {
+      backCardsBtn.addEventListener("click", () => {
+        state.view = "flashcard";
+        updateViewToggleUI();
+        renderStage();
+      });
+    }
+
+    const nextDayBtn = el.exerciseView.querySelector("#ex-next-day-btn");
+    if (nextDayBtn) {
+      nextDayBtn.addEventListener("click", () => {
+        state.dayNum = exDay + 1;
+        state.view = "flashcard";
+        resetExerciseAttempt();
+        rebuildDeck();
+        renderAll();
+      });
+    }
   }
 
   // ==========================================
@@ -981,6 +1287,17 @@
       renderStage();
     });
   });
+
+  if (el.openLessonExBtn) {
+    el.openLessonExBtn.addEventListener("click", () => {
+      state.view = "exercise";
+      updateViewToggleUI();
+      renderStage();
+      if (el.exerciseView) {
+        el.exerciseView.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
 
   el.shuffleBtn.addEventListener("click", shuffleDeck);
   el.resetFilterBtn.addEventListener("click", () => {

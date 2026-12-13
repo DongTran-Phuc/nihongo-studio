@@ -323,6 +323,153 @@ window.KANJI_WEEKS.push({
       title: "Ngày 3",
       kanji: [
         {
+          id: "w3d3new-1",
+          kanji: "販",
+          hanViet: "PHIẾN",
+          reading: "はん",
+          meaning: "Buôn bán",
+          words: [
+            { word: "販売", hanViet: "PHIẾN MẠI", reading: "はんばい", meaning: "Bán hàng, phân phối" },
+            { word: "自動販売機", hanViet: "TỰ ĐỘNG PHIẾN MẠI CƠ", reading: "じどうはんばいき", meaning: "Máy bán hàng tự động" }
+          ],
+          breakdown: [
+            { part: "貝", name: "BỐI", meaning: "Vỏ sò, tiền bạc" },
+            { part: "反", name: "PHẢN", meaning: "Đảo ngược, qua lại" }
+          ],
+          origin: "Chữ Hình thanh: dùng tiền bạc (貝) trao đổi qua lại (反) giữa người mua và người bán.",
+          mnemonic: "Tiền (貝) trao đi đổi lại (反) chính là hoạt động buôn bán → PHIẾN (bán hàng)."
+        },
+        {
+          id: "w3d3new-2",
+          kanji: "機",
+          hanViet: "CƠ",
+          reading: "き",
+          meaning: "Máy móc, cơ hội",
+          words: [
+            { word: "飛行機", hanViet: "PHI HÀNH CƠ", reading: "ひこうき", meaning: "Máy bay" },
+            { word: "機械", hanViet: "CƠ GIỚI", reading: "きかい", meaning: "Máy móc" },
+            { word: "機会", hanViet: "CƠ HỘI", reading: "きかい", meaning: "Cơ hội" }
+          ],
+          breakdown: [
+            { part: "木", name: "MỘC", meaning: "Gỗ (khung máy)" },
+            { part: "幾", name: "KỈ", meaning: "Tinh vi, bộ phận chuyển động" }
+          ],
+          origin: "Chữ Hình thanh: khung máy dệt làm bằng gỗ (木) với hệ thống bánh răng, dây tơ tinh xảo (幾).",
+          mnemonic: "Cỗ máy khung gỗ (木) có bộ phận tinh vi (幾) quay đều → CƠ (máy móc, cơ hội)."
+        },
+        {
+          id: "w3d3new-3",
+          kanji: "増",
+          hanViet: "TĂNG",
+          reading: "ぞう / ふ・える / ふ・やす",
+          meaning: "Tăng lên, thêm vào",
+          words: [
+            { word: "増加", hanViet: "TĂNG GIA", reading: "ぞうか", meaning: "Sự gia tăng" },
+            { word: "増える", hanViet: "TĂNG", reading: "ふえる", meaning: "Tăng lên (tự động từ)" },
+            { word: "増やす", hanViet: "TĂNG", reading: "ふやす", meaning: "Làm tăng thêm (tha động từ)" }
+          ],
+          breakdown: [
+            { part: "土", name: "THỔ", meaning: "Đất cát" },
+            { part: "曽", name: "TẰNG", meaning: "Xếp chồng từng tầng" }
+          ],
+          origin: "Chữ Hình thanh & Hội ý: đắp thêm đất (土) chồng lên từng lớp (曽) khiến gò đất cao lớn thêm.",
+          mnemonic: "Đắp thêm đất (土) chồng từng tầng (曽) ngày một cao hơn → TĂNG (tăng thêm)."
+        },
+        {
+          id: "w3d3new-4",
+          kanji: "減",
+          hanViet: "GIẢM",
+          reading: "げん / へ・る / へ・らす",
+          meaning: "Giảm đi, bớt lại",
+          words: [
+            { word: "減少", hanViet: "GIẢM THIỂU", reading: "げんしょう", meaning: "Sự giảm sút" },
+            { word: "減る", hanViet: "GIẢM", reading: "へる", meaning: "Giảm xuống (tự động từ)" },
+            { word: "減らす", hanViet: "GIẢM", reading: "へらす", meaning: "Làm giảm đi (tha động từ)" }
+          ],
+          breakdown: [
+            { part: "氵", name: "THỦY", meaning: "Dòng nước" },
+            { part: "咸", name: "HÀM", meaning: "Cắt bớt, thu hẹp" }
+          ],
+          origin: "Chữ Hình thanh: mực nước (氵) rút cạn dần đi, tượng trưng cho số lượng giảm bớt.",
+          mnemonic: "Nước (氵) rút đi mất dần (咸) → GIẢM (giảm bớt)."
+        },
+        {
+          id: "w3d3new-5",
+          kanji: "量",
+          hanViet: "LƯỢNG",
+          reading: "りょう",
+          meaning: "Số lượng, dung lượng, cân đo",
+          words: [
+            { word: "量", hanViet: "LƯỢNG", reading: "りょう", meaning: "Lượng, số lượng" },
+            { word: "数量", hanViet: "SỐ LƯỢNG", reading: "すうりょう", meaning: "Số lượng" },
+            { word: "増量", hanViet: "TĂNG LƯỢNG", reading: "ぞうりょう", meaning: "Tăng lượng" },
+            { word: "減量", hanViet: "GIẢM LƯỢNG", reading: "げんりょう", meaning: "Giảm lượng, giảm cân" }
+          ],
+          breakdown: [
+            { part: "日", name: "NHẬT", meaning: "Mặt trời" },
+            { part: "一", name: "NHẤT", meaning: "Mặt đất" },
+            { part: "里", name: "LÝ", meaning: "Đo lường dặm đất" }
+          ],
+          origin: "Chữ Hình thanh & Hội ý: đo đạc lượng thóc gạo và khoảng cách dặm đất (里) dưới ánh mặt trời (日).",
+          mnemonic: "Đo đếm cả ruộng đất (里) từ sáng khi mặt trời lên (日) → LƯỢNG (số lượng, đo lường)."
+        },
+        {
+          id: "w3d3new-6",
+          kanji: "氷",
+          hanViet: "BĂNG",
+          reading: "こおり",
+          meaning: "Nước đá, băng giá",
+          words: [
+            { word: "氷", hanViet: "BĂNG", reading: "こおり", meaning: "Nước đá, băng" }
+          ],
+          breakdown: [
+            { part: "丶", name: "CHỦ", meaning: "Tinh thể băng đóng trên mặt" },
+            { part: "水", name: "THỦY", meaning: "Nước" }
+          ],
+          origin: "Chữ Chỉ sự: chữ Thủy (水 - nước) có thêm dấu chấm (丶) biểu thị nước đông cứng thành khối băng.",
+          mnemonic: "Nước (水) bị một chấm lạnh (丶) đóng cứng lại thành cục đá → BĂNG (nước đá)."
+        },
+        {
+          id: "w3d3new-7",
+          kanji: "返",
+          hanViet: "PHẢN",
+          reading: "へん / かえ・す",
+          meaning: "Trả lại, đáp lại",
+          words: [
+            { word: "返事", hanViet: "PHẢN SỰ", reading: "へんじ", meaning: "Câu trả lời, hồi âm" },
+            { word: "返却", hanViet: "PHẢN KHƯỚC", reading: "へんきゃく", meaning: "Trả lại" },
+            { word: "返す", hanViet: "PHẢN", reading: "かえす", meaning: "Trả lại (đồ)" }
+          ],
+          breakdown: [
+            { part: "反", name: "PHẢN", meaning: "Quay ngược lại" },
+            { part: "辶", name: "SƯỚC", meaning: "Bước chân đi" }
+          ],
+          origin: "Chữ Hình thanh & Hội ý: quay đầu bước chân (辶) đi ngược lại (反) về chỗ cũ hoặc gửi trả lại.",
+          mnemonic: "Đi (辶) quay ngược lại (反) để trả đồ hoặc hồi đáp → PHẢN (trả lại, đáp lại)."
+        },
+        {
+          id: "w3d3new-8",
+          kanji: "湯",
+          hanViet: "THANG",
+          reading: "ゆ",
+          meaning: "Nước nóng",
+          words: [
+            { word: "（お）湯", hanViet: "THANG", reading: "おゆ", meaning: "Nước nóng" }
+          ],
+          breakdown: [
+            { part: "氵", name: "THỦY", meaning: "Nước" },
+            { part: "昜", name: "DƯƠNG", meaning: "Ánh nắng tỏa nhiệt nóng" }
+          ],
+          origin: "Chữ Hình thanh: dòng nước (氵) được ánh dương mặt trời (昜) đun nóng bốc hơi lên.",
+          mnemonic: "Nước (氵) được nắng ấm mặt trời (昜) hun nóng lên → THANG (nước nóng)."
+        }
+      ]
+    },
+    {
+      day: 4,
+      title: "Ngày 4",
+      kanji: [
+        {
           id: "w3d3-1",
           kanji: "材",
           hanViet: "TÀI",
@@ -774,6 +921,134 @@ window.KANJI_WEEKS.push({
           ],
           origin: "Chữ Hình thanh: dùng mũi kim loại (金) khắc ghi chữ lên thẻ đồng hoặc đá để lưu lại lâu dài (彔).",
           mnemonic: "Dùng dao kim loại (金) khắc thành từng vạch (彔) để lưu giữ thông tin → LỤC (ghi chép)."
+        }
+      ]
+    },
+    {
+      day: 7,
+      title: "Ngày 7",
+      kanji: [
+        {
+          id: "w3d7-1",
+          kanji: "育",
+          hanViet: "DỤC",
+          reading: "いく / そだ・つ / そだ・てる",
+          meaning: "Nuôi dưỡng, giáo dục, lớn lên",
+          words: [
+            { word: "教育", hanViet: "GIÁO DỤC", reading: "きょういく", meaning: "Giáo dục" },
+            { word: "育てる", hanViet: "DỤC", reading: "そだてる", meaning: "Nuôi dưỡng, trồng (tha ĐT)" },
+            { word: "育つ", hanViet: "DỤC", reading: "そだつ", meaning: "Lớn lên, trưởng thành (tự ĐT)" }
+          ],
+          breakdown: [
+            { part: "亠 + 厶", name: "ĐỨA TRẺ MỚI SINH", meaning: "Đứa trẻ lộn ngược khi chào đời" },
+            { part: "月 (nhục)", name: "NHỤC", meaning: "Thịt, cơ thể, dưỡng chất" }
+          ],
+          origin: "Chữ Hội ý: đứa trẻ mới chào đời được mẹ chăm bẵm nuôi dưỡng thân thể (月) khôn lớn.",
+          mnemonic: "Nuôi cơ thể (月) đứa trẻ từ lúc lọt lòng cho tới khi khôn lớn → DỤC (nuôi dạy, giáo dục)."
+        },
+        {
+          id: "w3d7-2",
+          kanji: "種",
+          hanViet: "CHỦNG",
+          reading: "しゅ / たね",
+          meaning: "Hạt giống, chủng loại",
+          words: [
+            { word: "種類", hanViet: "CHỦNG LOẠI", reading: "しゅるい", meaning: "Chủng loại, loại" },
+            { word: "種", hanViet: "CHỦNG", reading: "たね", meaning: "Hạt giống" }
+          ],
+          breakdown: [
+            { part: "禾", name: "HÒA", meaning: "Cây lúa" },
+            { part: "重", name: "TRỌNG", meaning: "Nặng hạt, quan trọng" }
+          ],
+          origin: "Chữ Hình thanh: chọn những bông lúa (禾) chắc nặng hạt nhất (重) để làm hạt giống cho mùa sau.",
+          mnemonic: "Chọn bông lúa (禾) trĩu nặng (重) nhất để giữ lại làm hạt giống → CHỦNG (hạt giống, loại)."
+        },
+        {
+          id: "w3d7-3",
+          kanji: "類",
+          hanViet: "LOẠI",
+          reading: "るい",
+          meaning: "Chủng loại, giống nhau",
+          words: [
+            { word: "書類", hanViet: "THƯ LOẠI", reading: "しょるい", meaning: "Giấy tờ, tài liệu" },
+            { word: "分類", hanViet: "PHÂN LOẠI", reading: "ぶんるい", meaning: "Phân loại" },
+            { word: "人類", hanViet: "NHÂN LOẠI", reading: "じんるい", meaning: "Nhân loại" }
+          ],
+          breakdown: [
+            { part: "米 + 大", name: "MỄ + ĐẠI", meaning: "Hạt gạo to giống nhau" },
+            { part: "頁", name: "HIỆT", meaning: "Cái đầu" }
+          ],
+          origin: "Chữ Hình thanh & Hội ý: hạt gạo đều nhau, gộp cùng đầu óc phân định (頁) những thứ có nét tương đồng vào một nhóm.",
+          mnemonic: "Dùng cái đầu (頁) sắp xếp các hạt gạo (米) to (大) giống nhau vào chung một nhóm → LOẠI (phân loại)."
+        },
+        {
+          id: "w3d7-4",
+          kanji: "師",
+          hanViet: "SƯ",
+          reading: "し",
+          meaning: "Thầy giáo, bậc thầy, chuyên gia",
+          words: [
+            { word: "教師", hanViet: "GIÁO SƯ", reading: "きょうし", meaning: "Giáo viên" },
+            { word: "医師", hanViet: "Y SƯ", reading: "いし", meaning: "Bác sĩ" },
+            { word: "看護師", hanViet: "KHÁN HỘ SƯ", reading: "かんごし", meaning: "Y tá, điều dưỡng" }
+          ],
+          breakdown: [
+            { part: "𠂤", name: "ĐỐNG ĐẤT / QUÂN ĐỘI", meaning: "Đám đông tập hợp" },
+            { part: "币 (一 + 巾)", name: "CÂN", meaning: "Cờ hiệu chỉ huy" }
+          ],
+          origin: "Chữ Hội ý: người đứng đầu cầm cờ hiệu (巾) chỉ huy đoàn quân đông đúc, sau chỉ người thầy dẫn dắt chuyên môn.",
+          mnemonic: "Người đứng cầm lá cờ hiệu (巾) dẫn dắt đám đông học trò → SƯ (thầy, bác sĩ, chuyên gia)."
+        },
+        {
+          id: "w3d7-5",
+          kanji: "妻",
+          hanViet: "THÊ",
+          reading: "さい / つま",
+          meaning: "Người vợ",
+          words: [
+            { word: "夫妻", hanViet: "PHU THÊ", reading: "ふさい", meaning: "Hai vợ chồng" },
+            { word: "妻", hanViet: "THÊ", reading: "つま", meaning: "Vợ" }
+          ],
+          breakdown: [
+            { part: "肀 (tay cầm trâm)", name: "BÀN TAY", meaning: "Bàn tay cài trâm" },
+            { part: "女", name: "NỮ", meaning: "Người phụ nữ" }
+          ],
+          origin: "Chữ Hội ý: người phụ nữ (女) búi tóc cài trâm gọn gàng, biểu thị người vợ hiền đảm đang trong gia đình.",
+          mnemonic: "Người phụ nữ (女) đội trâm cài tóc trang trọng trong lễ cưới → THÊ (người vợ)."
+        },
+        {
+          id: "w3d7-6",
+          kanji: "馬",
+          hanViet: "MÃ",
+          reading: "ば / うま",
+          meaning: "Con ngựa",
+          words: [
+            { word: "馬", hanViet: "MÃ", reading: "うま", meaning: "Con ngựa" },
+            { word: "乗馬", hanViet: "THỪA MÃ", reading: "じょうば", meaning: "Cưỡi ngựa" }
+          ],
+          breakdown: [
+            { part: "馬", name: "MÃ", meaning: "Bộ Mã (đầu, bờm, 4 chân ngựa)" }
+          ],
+          origin: "Chữ Tượng hình: phác họa đầu ngựa, phần bờm dựng đứng và 4 chấm (灬) ở dưới tượng trưng cho bốn vó ngựa đang phi.",
+          mnemonic: "Nhìn 4 chấm chân ngựa phi nước đại phía dưới thân chữ → MÃ (con ngựa)."
+        },
+        {
+          id: "w3d7-7",
+          kanji: "石",
+          hanViet: "THẠCH",
+          reading: "せき / いし",
+          meaning: "Hòn đá",
+          words: [
+            { word: "石けん", hanViet: "THẠCH", reading: "せっけん", meaning: "Xà phòng" },
+            { word: "石油", hanViet: "THẠCH DU", reading: "せきゆ", meaning: "Dầu mỏ" },
+            { word: "石", hanViet: "THẠCH", reading: "いし", meaning: "Hòn đá" }
+          ],
+          breakdown: [
+            { part: "厂", name: "HÁN", meaning: "Vách núi đá" },
+            { part: "口", name: "KHẨU", meaning: "Hòn đá nằm bên dưới" }
+          ],
+          origin: "Chữ Tượng hình: vẽ hòn đá tròn (口) rơi nằm dưới chân vách núi đá (厂).",
+          mnemonic: "Khối vuông (口) nằm ngay dưới vách núi (厂) chính là tảng đá → THẠCH (đá)."
         }
       ]
     }

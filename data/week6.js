@@ -869,6 +869,151 @@ window.KANJI_WEEKS.push({
           mnemonic: "Bàn tay (寸) chuyên tâm xoay cuộn chỉ dệt vải → CHUYÊN (chuyên môn, chuyên tâm)."
         }
       ]
+    },
+    {
+      day: 7,
+      title: "Ngày 7",
+      kanji: [
+        {
+          id: "w6d7-1",
+          kanji: "亡",
+          hanViet: "VONG",
+          reading: "ぼう / な・い",
+          meaning: "Mất đi, qua đời, diệt vong",
+          words: [
+            { word: "死亡", hanViet: "TỬ VONG", reading: "しぼう", meaning: "Tử vong, chết" },
+            { word: "亡くなる", hanViet: "VONG", reading: "なくなる", meaning: "Qua đời, mất" }
+          ],
+          breakdown: [
+            { part: "亠", name: "ĐẦU", meaning: "Mái che khuất" },
+            { part: "乚", name: "ẨN", meaning: "Khuất mất dạng" }
+          ],
+          origin: "Chữ Chỉ sự: hình người trốn khuất ẩn mình sau bức tường, nghĩa gốc là biến mất, không còn nữa, qua đời.",
+          mnemonic: "Ẩn khuất (乚) sau mái che (亠) rồi biến mất hẳn → VONG (mất, qua đời)."
+        },
+        {
+          id: "w6d7-2",
+          kanji: "忙",
+          hanViet: "MANG",
+          reading: "ぼう / いそが・しい",
+          meaning: "Bận rộn, tất bật",
+          words: [
+            { word: "多忙（な）", hanViet: "ĐA MANG", reading: "たぼう", meaning: "Rất bận rộn" },
+            { word: "忙しい", hanViet: "MANG", reading: "いそがしい", meaning: "Bận rộn" }
+          ],
+          breakdown: [
+            { part: "忄", name: "TÂM ĐỨNG", meaning: "Tâm trí, lòng người" },
+            { part: "亡", name: "VONG", meaning: "Mất đi (âm Bông/Mang)" }
+          ],
+          origin: "Chữ Hình thanh & Hội ý: tâm trí (忄) quay cuồng đến mức như đánh mất (亡) cả sự thư thái.",
+          mnemonic: "Bận rộn đến nỗi tâm trí (忄) đánh mất (亡) hết thời gian nghỉ ngơi → MANG (bận rộn)."
+        },
+        {
+          id: "w6d7-3",
+          kanji: "忘",
+          hanViet: "VONG",
+          reading: "ぼう / わす・れる",
+          meaning: "Quên lãng",
+          words: [
+            { word: "忘年会", hanViet: "VONG NIÊN HỘI", reading: "ぼうねんかい", meaning: "Tiệc tất niên cuối năm" },
+            { word: "忘れる", hanViet: "VONG", reading: "わすれる", meaning: "Quên" },
+            { word: "忘れ物", hanViet: "VONG VẬT", reading: "わすれもの", meaning: "Đồ bỏ quên" }
+          ],
+          breakdown: [
+            { part: "亡", name: "VONG", meaning: "Mất đi" },
+            { part: "心", name: "TÂM", meaning: "Trí nhớ, trái tim" }
+          ],
+          origin: "Chữ Hình thanh & Hội ý: ký ức bị rơi mất (亡) ra khỏi trái tim và tâm trí (心) chính là quên.",
+          mnemonic: "Để trôi mất (亡) khỏi tâm trí (心) → VONG (quên)."
+        },
+        {
+          id: "w6d7-4",
+          kanji: "祭",
+          hanViet: "TẾ",
+          reading: "さい / まつ・り",
+          meaning: "Lễ hội, cúng tế",
+          words: [
+            { word: "文化祭", hanViet: "VĂN HÓA TẾ", reading: "ぶんかさい", meaning: "Lễ hội văn hóa trường học" },
+            { word: "（お）祭り", hanViet: "TẾ", reading: "おまつり", meaning: "Lễ hội" }
+          ],
+          breakdown: [
+            { part: "⺼ + 又", name: "THỊT + TAY", meaning: "Tay dâng miếng thịt tế" },
+            { part: "示", name: "THỊ", meaning: "Bàn thờ thần linh" }
+          ],
+          origin: "Chữ Hội ý: bàn tay (又) dâng lễ vật thịt (⺼) đặt lên bàn thờ thần linh (示) trong ngày lễ hội cúng tế.",
+          mnemonic: "Tay (又) bưng lễ vật (⺼) đặt lên bàn thờ (示) tổ chức lễ hội → TẾ (lễ hội, cúng tế)."
+        },
+        {
+          id: "w6d7-5",
+          kanji: "労",
+          hanViet: "LAO",
+          reading: "ろう",
+          meaning: "Lao động, vất vả, công sức",
+          words: [
+            { word: "苦労", hanViet: "KHỔ LAO", reading: "くろう", meaning: "Gian khổ, vất vả" },
+            { word: "労働者", hanViet: "LAO ĐỘNG GIẢ", reading: "ろうどうしゃ", meaning: "Người lao động" }
+          ],
+          breakdown: [
+            { part: "⺍ + 冖", name: "ÁNH ĐUỐC + MÁI", meaning: "Đốt đuốc làm việc thâu đêm" },
+            { part: "力", name: "LỰC", meaning: "Sức lực" }
+          ],
+          origin: "Chữ Hình thanh & Hội ý (giản lược từ 勞): thắp đuốc (火/⺍) trong nhà (冖) để dùng sức lực (力) làm việc chăm chỉ.",
+          mnemonic: "Thắp đèn sáng (⺍) dưới mái nhà (冖) bỏ sức lực (力) ra làm việc → LAO (lao động, vất vả)."
+        },
+        {
+          id: "w6d7-6",
+          kanji: "加",
+          hanViet: "GIA",
+          reading: "か / くわ・える",
+          meaning: "Thêm vào, tham gia",
+          words: [
+            { word: "参加", hanViet: "THAM GIA", reading: "さんか", meaning: "Tham gia" },
+            { word: "増加", hanViet: "TĂNG GIA", reading: "ぞうか", meaning: "Gia tăng" },
+            { word: "加える", hanViet: "GIA", reading: "くわえる", meaning: "Thêm vào, cộng vào" }
+          ],
+          breakdown: [
+            { part: "力", name: "LỰC", meaning: "Sức lực" },
+            { part: "口", name: "KHẨU", meaning: "Lời nói động viên" }
+          ],
+          origin: "Chữ Hội ý: góp thêm cả sức lực (力) lẫn tiếng nói (口) vào công việc chung.",
+          mnemonic: "Thêm sức (力) góp lời (口) vào cùng làm → GIA (thêm vào, tham gia)."
+        },
+        {
+          id: "w6d7-7",
+          kanji: "情",
+          hanViet: "TÌNH",
+          reading: "じょう",
+          meaning: "Tình cảm, tâm trạng, thông tin",
+          words: [
+            { word: "情報", hanViet: "TÌNH BÁO", reading: "じょうほう", meaning: "Thông tin" },
+            { word: "表情", hanViet: "BIỂU TÌNH", reading: "ひょうじょう", meaning: "Nét mặt, biểu cảm" },
+            { word: "事情", hanViet: "SỰ TÌNH", reading: "じじょう", meaning: "Hoàn cảnh, sự tình" },
+            { word: "感情", hanViet: "CẢM TÌNH", reading: "かんじょう", meaning: "Cảm xúc" }
+          ],
+          breakdown: [
+            { part: "忄", name: "TÂM ĐỨNG", meaning: "Tấm lòng, cảm xúc" },
+            { part: "青", name: "THANH", meaning: "Trong sáng, tươi trẻ (gợi âm)" }
+          ],
+          origin: "Chữ Hình thanh: những rung động chân thật nảy nở trong trái tim (忄), với chữ Thanh (青) biểu âm.",
+          mnemonic: "Cảm xúc (忄) trong sáng thuần khiết như màu xanh (青) → TÌNH (tình cảm, sự tình)."
+        },
+        {
+          id: "w6d7-8",
+          kanji: "反",
+          hanViet: "PHẢN",
+          reading: "はん",
+          meaning: "Ngược lại, phản đối",
+          words: [
+            { word: "反対", hanViet: "PHẢN ĐỐI", reading: "はんたい", meaning: "Phản đối, ngược lại" }
+          ],
+          breakdown: [
+            { part: "厂", name: "HÁN", meaning: "Vách dốc" },
+            { part: "又", name: "HỰU", meaning: "Bàn tay lật lại" }
+          ],
+          origin: "Chữ Hội ý: dùng bàn tay (又) lật ngược vách nghiêng, biểu thị hành động đảo ngược chiều, phản đối.",
+          mnemonic: "Bàn tay (又) lật úp tấm vách (厂) lại theo hướng ngược chiều → PHẢN (ngược lại, phản đối)."
+        }
+      ]
     }
   ]
 });

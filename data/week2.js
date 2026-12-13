@@ -879,6 +879,134 @@ window.KANJI_WEEKS.push({
           mnemonic: "Người (亻) chuyển lời nói bay đi xa như đám mây (云) → TRUYỀN (truyền đạt)."
         }
       ]
+    },
+    {
+      day: 7,
+      title: "Ngày 7",
+      kanji: [
+        {
+          id: "w2d7-1",
+          kanji: "黄",
+          hanViet: "HOÀNG",
+          reading: "き",
+          meaning: "Màu vàng",
+          words: [
+            { word: "黄色", hanViet: "HOÀNG SẮC", reading: "きいろ", meaning: "Màu vàng (danh từ)" },
+            { word: "黄色い", hanViet: "HOÀNG SẮC", reading: "きいろい", meaning: "Vàng (tính từ)" }
+          ],
+          breakdown: [
+            { part: "廿 + 由", name: "ĐỒNG LÚA CHÍN", meaning: "Cánh đồng mùa thu" },
+            { part: "八", name: "BÁT", meaning: "Tỏa sáng" }
+          ],
+          origin: "Chữ Tượng hình cổ: vẽ miếng ngọc bội hoặc cánh đồng lúa chín rực ánh vàng dưới nắng.",
+          mnemonic: "Ánh nắng chiếu rọi xuống cánh đồng (由) tạo nên sắc vàng rực → HOÀNG (màu vàng)."
+        },
+        {
+          id: "w2d7-2",
+          kanji: "絵",
+          hanViet: "HỘI",
+          reading: "かい / え",
+          meaning: "Bức tranh, hội họa",
+          words: [
+            { word: "絵画", hanViet: "HỘI HỌA", reading: "かいが", meaning: "Hội họa, bức tranh" },
+            { word: "絵", hanViet: "HỘI", reading: "え", meaning: "Tranh vẽ, hình minh họa" },
+            { word: "絵本", hanViet: "HỘI BẢN", reading: "えほん", meaning: "Sách tranh" }
+          ],
+          breakdown: [
+            { part: "糸", name: "MỊCH", meaning: "Sợi chỉ màu" },
+            { part: "会", name: "HỘI", meaning: "Tập hợp, phối hợp" }
+          ],
+          origin: "Chữ Hình thanh (giản lược từ 繪): phối hợp (会) các sợi chỉ tơ (糸) nhiều màu sắc để thêu dệt thành bức tranh.",
+          mnemonic: "Kết hợp (会) nhiều sợi chỉ màu (糸) để dệt nên một bức tranh → HỘI (tranh vẽ)."
+        },
+        {
+          id: "w2d7-3",
+          kanji: "組",
+          hanViet: "TỔ",
+          reading: "くみ / く・む",
+          meaning: "Nhóm, tổ, lắp ráp, đan kết",
+          words: [
+            { word: "〜組", hanViet: "TỔ", reading: "くみ", meaning: "Nhóm ~, bộ ~, lớp ~" },
+            { word: "番組", hanViet: "PHIÊN TỔ", reading: "ばんぐみ", meaning: "Chương trình TV" },
+            { word: "組む", hanViet: "TỔ", reading: "くむ", meaning: "Ghép lại, lập nhóm" },
+            { word: "組み立てる", hanViet: "TỔ LẬP", reading: "くみたてる", meaning: "Lắp ráp" }
+          ],
+          breakdown: [
+            { part: "糸", name: "MỊCH", meaning: "Sợi dây, tơ" },
+            { part: "且", name: "THẢ", meaning: "Xếp chồng ngay ngắn" }
+          ],
+          origin: "Chữ Hình thanh: bện kết nhiều sợi tơ (糸) xếp chồng đan xen (且) thành dải dây hay một tổ đội gắn kết.",
+          mnemonic: "Đan nhiều sợi dây (糸) chồng khít lên nhau (且) thành một bộ phận hoàn chỉnh → TỔ (nhóm, lắp ráp)."
+        },
+        {
+          id: "w2d7-4",
+          kanji: "束",
+          hanViet: "THÚC",
+          reading: "そく / たば",
+          meaning: "Bó, buộc lại, hẹn ước",
+          words: [
+            { word: "約束", hanViet: "ƯỚC THÚC", reading: "やくそく", meaning: "Lời hứa, cuộc hẹn" },
+            { word: "〜束", hanViet: "THÚC", reading: "たば", meaning: "~ bó" },
+            { word: "花束", hanViet: "HOA THÚC", reading: "はなたば", meaning: "Bó hoa" }
+          ],
+          breakdown: [
+            { part: "木", name: "MỘC", meaning: "Cành củi, cây" },
+            { part: "口", name: "KHẨU", meaning: "Vòng dây buộc quanh" }
+          ],
+          origin: "Chữ Tượng hình & Hội ý: lấy sợi dây thắt vòng (口) buộc chặt bó củi (木) lại cho gọn gàng.",
+          mnemonic: "Lấy vòng dây (口) buộc chặt bó cành cây (木) lại → THÚC (bó lại, ràng buộc)."
+        },
+        {
+          id: "w2d7-5",
+          kanji: "授",
+          hanViet: "THỤ",
+          reading: "じゅ",
+          meaning: "Truyền đạt, trao tặng, giảng dạy",
+          words: [
+            { word: "授業", hanViet: "THỤ NGHIỆP", reading: "じゅぎょう", meaning: "Giờ học, tiết học" },
+            { word: "教授", hanViet: "GIÁO THỤ", reading: "きょうじゅ", meaning: "Giáo sư" }
+          ],
+          breakdown: [
+            { part: "扌", name: "THỦ", meaning: "Bàn tay" },
+            { part: "受", name: "THỤ", meaning: "Trao và nhận" }
+          ],
+          origin: "Chữ Hình thanh & Hội ý: đưa tay (扌) trao truyền (受) kiến thức hoặc vật phẩm cho người khác.",
+          mnemonic: "Dùng tay (扌) truyền trao (受) tri thức trong lớp học → THỤ (truyền thụ, giảng dạy)."
+        },
+        {
+          id: "w2d7-6",
+          kanji: "渡",
+          hanViet: "ĐỘ",
+          reading: "わた・る / わた・す",
+          meaning: "Băng qua, trao cho",
+          words: [
+            { word: "渡る", hanViet: "ĐỘ", reading: "わたる", meaning: "Băng qua, đi qua (cầu, đường)" },
+            { word: "渡す", hanViet: "ĐỘ", reading: "わたす", meaning: "Trao tay, đưa cho" }
+          ],
+          breakdown: [
+            { part: "氵", name: "THỦY", meaning: "Dòng sông, nước" },
+            { part: "度", name: "ĐỘ", meaning: "Đo, vượt qua" }
+          ],
+          origin: "Chữ Hình thanh: vượt qua (度) dòng sông nước chảy (氵) từ bờ bên này sang bờ bên kia.",
+          mnemonic: "Vượt qua (度) dòng sông nước (氵) để sang bờ bên kia hoặc chuyển đồ sang → ĐỘ (băng qua, trao cho)."
+        },
+        {
+          id: "w2d7-7",
+          kanji: "昔",
+          hanViet: "TÍCH",
+          reading: "むかし",
+          meaning: "Ngày xưa, thuở trước",
+          words: [
+            { word: "昔", hanViet: "TÍCH", reading: "むかし", meaning: "Ngày xưa, quá khứ" }
+          ],
+          breakdown: [
+            { part: "廿 + 一", name: "LỚP THỊT PHƠI", meaning: "Miếng thịt khô xếp lớp lâu ngày" },
+            { part: "日", name: "NHẬT", meaning: "Mặt trời, thời gian" }
+          ],
+          origin: "Chữ Hội ý: phơi thịt xếp lớp qua nhiều ngày mặt trời (日) lặn mọc, tượng trưng cho khoảng thời gian rất xa xưa đã qua.",
+          mnemonic: "Trải qua biết bao mặt trời (日) và tháng năm chồng chất → TÍCH (ngày xưa)."
+        }
+      ]
     }
   ]
 });

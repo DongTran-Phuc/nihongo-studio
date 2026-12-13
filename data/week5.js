@@ -901,6 +901,116 @@ window.KANJI_WEEKS.push({
           mnemonic: "Mở miệng (口) gọi vang thật to (乎) → HÔ (gọi, thở ra)."
         }
       ]
+    },
+    {
+      day: 7,
+      title: "Ngày 7",
+      kanji: [
+        {
+          id: "w5d7-1",
+          kanji: "厚",
+          hanViet: "HẬU",
+          reading: "あつ・い",
+          meaning: "Dày, hậu hĩnh",
+          words: [
+            { word: "厚い", hanViet: "HẬU", reading: "あつい", meaning: "Dày" }
+          ],
+          breakdown: [
+            { part: "厂", name: "HÁN", meaning: "Vách núi đá dày" },
+            { part: "日 + 子", name: "MẶT TRỜI + TỬ", meaning: "Chồng chất tầng lớp" }
+          ],
+          origin: "Chữ Hội ý: vách đá núi (厂) chồng chất nhiều tầng dày dặn vững chãi.",
+          mnemonic: "Vách núi (厂) che chở ấm áp (日) cho con nhỏ (子) bằng lớp đá thật dày → HẬU (dày dặn)."
+        },
+        {
+          id: "w5d7-2",
+          kanji: "泣",
+          hanViet: "KHẤP",
+          reading: "な・く",
+          meaning: "Khóc lóc, rơi lệ",
+          words: [
+            { word: "泣く", hanViet: "KHẤP", reading: "なく", meaning: "Khóc" }
+          ],
+          breakdown: [
+            { part: "氵", name: "THỦY", meaning: "Nước mắt" },
+            { part: "立", name: "LẬP", meaning: "Đứng nức nở" }
+          ],
+          origin: "Chữ Hội ý: người đứng (立) mà nước mắt (氵) rơi lã chã tuôn trào.",
+          mnemonic: "Đứng (立) một chỗ để mặc nước mắt (氵) tuôn rơi → KHẤP (khóc)."
+        },
+        {
+          id: "w5d7-3",
+          kanji: "鳴",
+          hanViet: "MINH",
+          reading: "な・く / な・る",
+          meaning: "Kêu, hót (chim thú), reo vang (chuông)",
+          words: [
+            { word: "鳴く", hanViet: "MINH", reading: "なく", meaning: "Kêu, hót (động vật)" },
+            { word: "鳴る", hanViet: "MINH", reading: "なる", meaning: "Reo, vang lên (chuông, sấm)" }
+          ],
+          breakdown: [
+            { part: "口", name: "KHẨU", meaning: "Cái mỏ / miệng" },
+            { part: "鳥", name: "ĐIỂU", meaning: "Con chim" }
+          ],
+          origin: "Chữ Hội ý: con chim (鳥) mở mỏ (口) cất tiếng hót vang lừng buổi sáng.",
+          mnemonic: "Con chim (鳥) há mỏ (口) ra hót líu lo → MINH (kêu, hót, reo)."
+        },
+        {
+          id: "w5d7-4",
+          kanji: "初",
+          hanViet: "SƠ",
+          reading: "しょ / はじ・め / はじ・めて",
+          meaning: "Đầu tiên, ban đầu, mới bắt đầu",
+          words: [
+            { word: "最初", hanViet: "TỐI SƠ", reading: "さいしょ", meaning: "Đầu tiên, trước nhất" },
+            { word: "初級", hanViet: "SƠ CẤP", reading: "しょきゅう", meaning: "Trình độ sơ cấp" },
+            { word: "初め", hanViet: "SƠ", reading: "はじめ", meaning: "Ban đầu, lúc đầu" },
+            { word: "初めて", hanViet: "SƠ", reading: "はじめて", meaning: "Lần đầu tiên" }
+          ],
+          breakdown: [
+            { part: "衤", name: "Y", meaning: "Tấm vải, quần áo" },
+            { part: "刀", name: "ĐAO", meaning: "Con dao, cái kéo" }
+          ],
+          origin: "Chữ Hội ý: nhát kéo dao (刀) đầu tiên cắt vào tấm vải (衤) khi bắt đầu may một bộ quần áo mới.",
+          mnemonic: "Dùng dao kéo (刀) cắt tấm vải (衤) là bước khởi đầu may áo → SƠ (đầu tiên)."
+        },
+        {
+          id: "w5d7-5",
+          kanji: "泊",
+          hanViet: "BẠC",
+          reading: "はく / と・まる / と・める",
+          meaning: "Ngủ trọ, neo đậu qua đêm",
+          words: [
+            { word: "宿泊", hanViet: "TÚC BẠC", reading: "しゅくはく", meaning: "Trọ lại, lưu trú" },
+            { word: "泊まる", hanViet: "BẠC", reading: "とまる", meaning: "Ở trọ, nghỉ qua đêm (tự ĐT)" },
+            { word: "泊める", hanViet: "BẠC", reading: "とめる", meaning: "Cho nghỉ trọ (tha ĐT)" }
+          ],
+          breakdown: [
+            { part: "氵", name: "THỦY", meaning: "Nước sông" },
+            { part: "白", name: "BẠCH", meaning: "Bãi cát trắng / trời sáng" }
+          ],
+          origin: "Chữ Hình thanh & Hội ý: thuyền ghé vào bờ nước (氵) bãi cát trắng (白) neo đậu nghỉ qua đêm.",
+          mnemonic: "Neo thuyền bên làn nước (氵) có bãi cát trắng (白) để ngủ qua đêm → BẠC (trọ lại)."
+        },
+        {
+          id: "w5d7-6",
+          kanji: "葉",
+          hanViet: "DIỆP",
+          reading: "よう / は",
+          meaning: "Chiếc lá, từ ngữ",
+          words: [
+            { word: "紅葉", hanViet: "HỒNG DIỆP", reading: "こうよう", meaning: "Lá đỏ mùa thu" },
+            { word: "葉", hanViet: "DIỆP", reading: "は", meaning: "Chiếc lá" },
+            { word: "言葉", hanViet: "NGÔN DIỆP", reading: "ことば", meaning: "Từ vựng, lời nói" }
+          ],
+          breakdown: [
+            { part: "艹", name: "THẢO", meaning: "Cỏ cây" },
+            { part: "世 + 木", name: "THẾ + MỘC", meaning: "Nhiều tầng tán trên cây" }
+          ],
+          origin: "Chữ Hình thanh: hàng trăm tầng lớp (世) lá xanh mọc phủ trên thân cây (木) và thảo mộc (艹).",
+          mnemonic: "Trên cây (木) mọc xum xuê qua nhiều thế hệ (世) tán cỏ xanh (艹) là lá cây → DIỆP (lá)."
+        }
+      ]
     }
   ]
 });
